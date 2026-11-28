@@ -98,6 +98,10 @@ section{padding:90px 0}
 .vid{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .2s,border-color .2s}
 .vid:hover{transform:translateY(-6px);border-color:var(--y)}
 .vid img{aspect-ratio:9/16;object-fit:cover;width:100%}
+.vid{position:relative;display:block}
+.vid .t{display:block;padding:10px 12px 12px;font-size:13px;line-height:1.35;color:#c9d0dc}
+.vid .soon{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
+.vid.yakinda img{filter:saturate(.6) brightness(.75)}
 
 /* topics */
 .topics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -214,9 +218,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       </div>
     </div>
     <div class="phones" aria-hidden="true">
-      <div class="phone"><img src="img/gun03.jpg" alt=""></div>
+<!--TELEFONLAR-->
+      <div class="phone"><img src="img/gun02.jpg" alt=""></div>
       <div class="phone"><img src="img/gun01.jpg" alt=""></div>
-      <div class="phone"><img src="img/gun04.jpg" alt=""></div>
+      <div class="phone"><img src="img/gun03.jpg" alt=""></div>
+<!--/TELEFONLAR-->
       <div class="badge"><span>Her gün<b>yeni</b>video</span></div>
     </div>
   </div>
@@ -224,7 +230,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <div class="stats rv">
       <div class="stat"><b>60 sn</b><span>bir merak, bir cevap</span></div>
       <div class="stat"><b>Her gün</b><span>yeni video</span></div>
-      <div class="stat"><b>3</b><span>platform, tek video</span></div>
+      <div class="stat"><b><!--SAYI-->1<!--/SAYI--></b><span>video yayında</span></div>
       <div class="stat"><b>%100</b><span>kaynaklı bilgi</span></div>
     </div>
   </div>
@@ -237,15 +243,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <div class="head rv">
       <span class="kicker">Videolarımız</span>
       <h2>Akışta durduran <span class="y">bir soru</span>, sonuna kadar izleten bir cevap.</h2>
-      <p>Her video dikey, 40-60 saniye, seslendirmeli ve animasyonlu. Aynı video üç platformda yayınlanıyor.</p>
+      <p>Her video dikey, 40-60 saniye, seslendirmeli ve animasyonlu. Aynı video dört platformda yayınlanıyor.</p>
     </div>
     <div class="vids rv">
-      <a class="vid" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><img src="img/gun01.jpg" alt="Türk dizileri neden bu kadar uzun?" loading="lazy"></a>
-      <a class="vid" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><img src="img/gun02.jpg" alt="Neden Yeşilçam deriz?" loading="lazy"></a>
-      <a class="vid" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><img src="img/gun03.jpg" alt="Sinemada mısır neden bu kadar pahalı?" loading="lazy"></a>
-      <a class="vid" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><img src="img/gun04.jpg" alt="Pamukkale'de Hollywood filmi?" loading="lazy"></a>
-      <a class="vid" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><img src="img/gun05.jpg" alt="Film ne kazanmalı ki zarar etmesin?" loading="lazy"></a>
-      <a class="vid" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><img src="img/gun06.jpg" alt="Diziler neden hep merakta bırakır?" loading="lazy"></a>
+<!--VIDEOLAR-->
+      <a class="vid" href="https://youtube.com/shorts/X1TywIGEUT0" target="_blank" rel="noopener"><img src="img/gun01.jpg" alt="Türk dizileri neden bu kadar uzun?" loading="lazy"><span class="t">Türk dizileri neden bu kadar uzun?</span></a>
+      <a class="vid yakinda" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><span class="soon">Yakında · 28.11</span><img src="img/gun02.jpg" alt="Yeşilçam adını nereden aldı?" loading="lazy"><span class="t">Yeşilçam adını nereden aldı?</span></a>
+      <a class="vid yakinda" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><span class="soon">Yakında · 29.11</span><img src="img/gun03.jpg" alt="Sinemada mısır neden bu kadar pahalı?" loading="lazy"><span class="t">Sinemada mısır neden bu kadar pahalı?</span></a>
+      <a class="vid yakinda" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><span class="soon">Yakında · 29.11</span><img src="img/gun04.jpg" alt="Hollywood, Pamukkale&#x27;de ne arıyordu?" loading="lazy"><span class="t">Hollywood, Pamukkale&#x27;de ne arıyordu?</span></a>
+      <a class="vid yakinda" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><span class="soon">Yakında · 30.11</span><img src="img/gun05.jpg" alt="Bir film ne kazanmalı ki zarar etmesin?" loading="lazy"><span class="t">Bir film ne kazanmalı ki zarar etmesin?</span></a>
+      <a class="vid yakinda" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><span class="soon">Yakında · 30.11</span><img src="img/gun06.jpg" alt="Diziler neden hep merakta bırakarak biter?" loading="lazy"><span class="t">Diziler neden hep merakta bırakarak biter?</span></a>
+<!--/VIDEOLAR-->
     </div>
   </div>
 </section>
