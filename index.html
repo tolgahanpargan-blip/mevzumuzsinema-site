@@ -166,7 +166,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;text-transform:none;letter-spacing:-.01em;font-size:.82em}
 .hero h1 .y{display:block;font-size:.6em;line-height:1.05;margin-top:.12em}
 .kicker{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.96) 0%,rgba(8,13,24,.8) 42%,rgba(8,13,24,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%),url("img/bg_salon.jpg") center 40%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.96) 0%,rgba(8,13,24,.8) 42%,rgba(8,13,24,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%),var(--hero,url("img/bg_salon.jpg")) var(--hero-pos,center 40%)/cover}
+/* dönemsel tema (vizyon haftalarında açılış fotoğrafı ve rozet değişir) */
+.tema-rozet{position:absolute;right:16px;bottom:14px;z-index:2;font:500 11px "JetBrains Mono",monospace;color:rgba(240,240,235,.7);text-align:right}
+.tema-rozet b{display:inline-block;margin-bottom:6px;background:var(--tema,var(--y));color:#0b1220;font:700 12px "JetBrains Mono",monospace;letter-spacing:.12em;padding:6px 10px;border-radius:6px}
+.hero.temali .kicker,.hero.temali h1 .y{color:var(--tema)}
+.hero.temali .kicker::before{background:var(--tema)}
 /* fotoğraf bantları ve fotoğraflı bölümler */
 .bant{position:relative;min-height:340px;display:grid;place-items:center;text-align:center;padding:70px 20px;background:var(--b) center/cover fixed;isolation:isolate;border-block:1px solid var(--line)}
 .bant::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,22,38,.92),rgba(13,22,38,.55) 50%,rgba(13,22,38,.92))}
@@ -316,6 +321,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
 </div></div>
 
 <header class="hero">
+  <div class="tema-rozet" id="tema-rozet" hidden></div>
   <div class="wrap">
     <div>
       <span class="kicker">Sinema bizim mevzumuz</span>
@@ -590,6 +596,17 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
   const h=location.hash.slice(1); if(btns.some(b=>b.dataset.p===h)) ac(h,false);
   document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1); if(btns.some(b=>b.dataset.p===id)) a.addEventListener('click',e=>{e.preventDefault();ac(id,true)});});
 })();
+/* Dönemsel temalar: tarih aralığına girince açılış fotoğrafı, renk ve rozet değişir.
+   Fotoğraflar lisanslı (kostüm/fuar/mekân fotoğrafı), atıf rozette yazar. Yeni tema: img/ altına fotoğraf + bu listeye satır. */
+const TEMALAR=[
+ {bas:"2026-12-14",bit:"2026-12-24",img:"img/tema_doom1.jpg",pos:"70% 30%",renk:"#7fd18b",rozet:"DOOMSDAY HAFTASI",atif:"Foto: William Tung / Wikimedia, CC BY-SA 2.0 (WonderCon kostüm)"},
+ {bas:"2026-12-25",bit:"2026-12-31",img:"img/tema_hp.jpg",pos:"center 35%",renk:"#e3b85c",rozet:"HARRY POTTER DİZİSİ BAŞLIYOR",atif:"Foto: djzippy / Flickr, CC BY 2.0 (AWA kostüm)"},
+ {bas:"2027-01-01",bit:"2027-01-07",img:"img/bg_perde.jpg",pos:"center",renk:"#f2c14e",rozet:"2026'NIN ENLERİ",atif:""}
+];
+(function(){const b=yGun(new Date()),t=TEMALAR.find(x=>b>=x.bas&&b<=x.bit),h=document.querySelector('.hero');if(!t)return;
+  h.style.setProperty('--hero',`url("${t.img}")`);h.style.setProperty('--hero-pos',t.pos);h.style.setProperty('--tema',t.renk);h.classList.add('temali');
+  const r=document.getElementById('tema-rozet');r.hidden=false;r.innerHTML=`<b>${t.rozet}</b>${t.atif?'<br>'+t.atif:''}`;})();
+function yGun(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 /* Vizyon ve dizi takvimi (tür: y=yabancı, t=yerli, d=dijital) */
 const VIZYON=[
  ["2026-12-04",[["2 Aile Arasında","Yerli komedi","t"],["Nils ve Uçan Kaz","Animasyon","y"]]],
