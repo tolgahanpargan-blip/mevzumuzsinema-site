@@ -166,7 +166,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-shadow:0 0 28px rgba(242,193,78,.35)}
 .hero h1 .y{display:block;font:800 .42em/1.15 "Bricolage Grotesque",Inter,sans-serif;text-transform:none;letter-spacing:-.01em;margin-top:.18em}
 .kicker{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.96) 0%,rgba(8,13,24,.8) 42%,rgba(8,13,24,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%),var(--hero,url("img/hd_salon.jpg")) var(--hero-pos,center 40%)/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.96) 0%,rgba(8,13,24,.8) 42%,rgba(8,13,24,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%),var(--hero,url("img/hd_tiyatro.jpg")) var(--hero-pos,center 55%)/cover}
 /* dönemsel tema (vizyon haftalarında açılış fotoğrafı ve rozet değişir) */
 .tema-rozet{position:absolute;right:16px;bottom:14px;z-index:2;font:500 11px "JetBrains Mono",monospace;color:rgba(240,240,235,.7);text-align:right}
 .tema-rozet b{display:inline-block;margin-bottom:6px;background:var(--tema,var(--y));color:#0b1220;font:700 12px "JetBrains Mono",monospace;letter-spacing:.12em;padding:6px 10px;border-radius:6px}
@@ -329,7 +329,15 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
 .sekmeler button:hover{color:#fff;border:0}
 .sekmeler button[aria-selected="true"]{background:none;color:#fff}
 .sekmeler button[aria-selected="true"]::after{transform:scaleX(1)}
-@media (max-width:980px){.sekmeler .wrap{justify-content:flex-start}}</style>
+@media (max-width:980px){.sekmeler .wrap{justify-content:flex-start}}/* sekmeler: daha parlak yazı; telefonda kaydırma yok, 3x2 ızgara */
+.sekmeler button{color:#e9ecf2;font-weight:700}
+.sekmeler button:hover{color:var(--y)}
+.sekmeler button[aria-selected="true"]{color:var(--y)}
+@media (max-width:700px){
+  .sekmeler .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;overflow:visible;padding:4px 8px}
+  .sekmeler button{padding:11px 4px;font-size:14px;text-align:center}
+  .sekmeler button::after{left:22%;right:22%}
+}</style>
 </head>
 <body>
 
@@ -403,7 +411,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
 
 <div class="strip"></div>
 
-<section id="videolar" class="fotolu" style="--b:url(img/hd_tiyatro.jpg)">
+<section id="videolar" class="fotolu" style="--b:url(img/hd_perde.jpg)">
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Videolarımız</span>
