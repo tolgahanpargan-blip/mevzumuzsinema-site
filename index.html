@@ -334,9 +334,10 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
 .sekmeler button:hover{color:var(--y)}
 .sekmeler button[aria-selected="true"]{color:var(--y)}
 @media (max-width:700px){
-  .sekmeler .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;overflow:visible;padding:4px 8px}
-  .sekmeler button{padding:11px 4px;font-size:14px;text-align:center}
-  .sekmeler button::after{left:22%;right:22%}
+  .sekmeler .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible;padding:10px 12px 12px}
+  .sekmeler button{padding:10px 4px;font-size:14px;text-align:center;background:#16223a;border:1px solid #2c3b5a;border-radius:999px;color:#fff}
+  .sekmeler button::after{display:none}
+  .sekmeler button[aria-selected="true"]{background:var(--y);border-color:var(--y);color:#1a1405}
 }/* sitede video oynatıcı */
 button.vid,button.phone{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0}
 button.vid{width:100%}
