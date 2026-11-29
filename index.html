@@ -337,7 +337,18 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
   .sekmeler .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;overflow:visible;padding:4px 8px}
   .sekmeler button{padding:11px 4px;font-size:14px;text-align:center}
   .sekmeler button::after{left:22%;right:22%}
-}</style>
+}/* sitede video oynatıcı */
+button.vid,button.phone{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0}
+button.vid{width:100%}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.vid .oynat{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(242,193,78,.92);color:#1a1405;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .2s}
+.vid:hover .oynat{transform:translate(-50%,-50%) scale(1.1)}
+.izle{position:fixed;inset:0;z-index:200;background:rgba(4,7,13,.92);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.izle[hidden]{display:none}
+.izle .kutu{position:relative;width:min(420px,100%);max-height:92vh;display:flex;flex-direction:column;gap:10px}
+.izle video{width:100%;max-height:82vh;aspect-ratio:9/16;background:#000;border-radius:18px;object-fit:contain}
+.izle .bas{font:700 16px "Bricolage Grotesque",sans-serif;color:#fff}
+.izle .kapat{position:absolute;top:-6px;right:-6px;width:42px;height:42px;border-radius:50%;border:0;background:var(--y);color:#1a1405;font:800 20px Inter;cursor:pointer;z-index:2}</style>
 </head>
 <body>
 
@@ -392,9 +403,9 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
     </div>
     <div class="phones" aria-hidden="true">
 <!--TELEFONLAR-->
-      <div class="phone"><img src="img/gun02.jpg" alt=""></div>
-      <div class="phone"><img src="img/gun03.jpg" alt=""></div>
-      <div class="phone"><img src="img/gun01.jpg" alt=""></div>
+      <button class="phone" type="button" data-v="v/gun03.mp4" data-t="Sinemada mısır neden bu kadar pahalı?"><video src="v/onizleme_gun03.mp4" poster="img/gun03.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
+      <button class="phone" type="button" data-v="v/gun04.mp4" data-t="Hollywood, Pamukkale&#x27;de ne arıyordu?"><video src="v/onizleme_gun04.mp4" poster="img/gun04.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
+      <button class="phone" type="button" data-v="v/gun02.mp4" data-t="Yeşilçam adını nereden aldı?"><video src="v/onizleme_gun02.mp4" poster="img/gun02.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
 <!--/TELEFONLAR-->
       <div class="badge"><span>Her gün<b>yeni</b>video</span></div>
     </div>
@@ -403,7 +414,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
     <div class="stats rv">
       <div class="stat"><b>60 sn</b><span>bir merak, bir cevap</span></div>
       <div class="stat"><b>Her gün</b><span>yeni video</span></div>
-      <div class="stat"><b><!--SAYI-->3<!--/SAYI--></b><span>video yayında</span></div>
+      <div class="stat"><b><!--SAYI-->4<!--/SAYI--></b><span>video yayında</span></div>
       <div class="stat"><b>%100</b><span>kaynaklı bilgi</span></div>
     </div>
   </div>
@@ -420,12 +431,12 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
     </div>
     <div class="vids rv">
 <!--VIDEOLAR-->
-      <a class="vid" href="https://youtube.com/shorts/keYJL637uSM" target="_blank" rel="noopener"><img src="img/gun03.jpg" alt="Sinemada mısır neden bu kadar pahalı?" loading="lazy"><span class="t">Sinemada mısır neden bu kadar pahalı?</span></a>
-      <a class="vid" href="https://youtube.com/shorts/Slllzmbr2Kc" target="_blank" rel="noopener"><img src="img/gun02.jpg" alt="Yeşilçam adını nereden aldı?" loading="lazy"><span class="t">Yeşilçam adını nereden aldı?</span></a>
-      <a class="vid" href="https://youtube.com/shorts/X1TywIGEUT0" target="_blank" rel="noopener"><img src="img/gun01.jpg" alt="Türk dizileri neden bu kadar uzun?" loading="lazy"><span class="t">Türk dizileri neden bu kadar uzun?</span></a>
-      <a class="vid yakinda" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><span class="soon">Yakında · 29.11</span><img src="img/gun04.jpg" alt="Hollywood, Pamukkale&#x27;de ne arıyordu?" loading="lazy"><span class="t">Hollywood, Pamukkale&#x27;de ne arıyordu?</span></a>
-      <a class="vid yakinda" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><span class="soon">Yakında · 30.11</span><img src="img/gun05.jpg" alt="Bir film ne kazanmalı ki zarar etmesin?" loading="lazy"><span class="t">Bir film ne kazanmalı ki zarar etmesin?</span></a>
-      <a class="vid yakinda" href="https://www.instagram.com/mevzumuzsinema/" target="_blank" rel="noopener"><span class="soon">Yakında · 30.11</span><img src="img/gun06.jpg" alt="Diziler neden hep merakta bırakarak biter?" loading="lazy"><span class="t">Diziler neden hep merakta bırakarak biter?</span></a>
+      <button class="vid" type="button" data-v="v/gun04.mp4" data-t="Hollywood, Pamukkale&#x27;de ne arıyordu?"><img src="img/gun04.jpg" alt="Hollywood, Pamukkale&#x27;de ne arıyordu?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Hollywood, Pamukkale&#x27;de ne arıyordu?</span></button>
+      <button class="vid" type="button" data-v="v/gun03.mp4" data-t="Sinemada mısır neden bu kadar pahalı?"><img src="img/gun03.jpg" alt="Sinemada mısır neden bu kadar pahalı?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Sinemada mısır neden bu kadar pahalı?</span></button>
+      <button class="vid" type="button" data-v="v/gun02.mp4" data-t="Yeşilçam adını nereden aldı?"><img src="img/gun02.jpg" alt="Yeşilçam adını nereden aldı?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Yeşilçam adını nereden aldı?</span></button>
+      <button class="vid" type="button" data-v="v/gun01.mp4" data-t="Türk dizileri neden bu kadar uzun?"><img src="img/gun01.jpg" alt="Türk dizileri neden bu kadar uzun?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Türk dizileri neden bu kadar uzun?</span></button>
+      <div class="vid yakinda"><span class="soon">Yakında · 30.11</span><img src="img/gun05.jpg" alt="Bir film ne kazanmalı ki zarar etmesin?" loading="lazy"><span class="t">Bir film ne kazanmalı ki zarar etmesin?</span></div>
+      <div class="vid yakinda"><span class="soon">Yakında · 30.11</span><img src="img/gun06.jpg" alt="Diziler neden hep merakta bırakarak biter?" loading="lazy"><span class="t">Diziler neden hep merakta bırakarak biter?</span></div>
 <!--/VIDEOLAR-->
     </div>
   </div>
@@ -640,6 +651,22 @@ function konuAc(etiketler,baslik){const k=etiketler.split(',');
 
 <a class="fab" href="https://ig.me/m/mevzumuzsinema" target="_blank" rel="noopener" aria-label="Instagram'dan mesaj gönder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>Bize yaz</span></a>
 
+<div class="izle" id="izle" hidden role="dialog" aria-modal="true" aria-label="Video">
+  <div class="kutu">
+    <button class="kapat" type="button" aria-label="Kapat">✕</button>
+    <video id="izle-v" controls playsinline preload="none"></video>
+    <div class="bas" id="izle-b"></div>
+  </div>
+</div>
+<script>
+/* Videolar sitede açılır: data-v taşıyan her öğeye tıklayınca */
+(function(){const m=document.getElementById('izle'),v=document.getElementById('izle-v'),b=document.getElementById('izle-b');
+  const kapat=()=>{v.pause();v.removeAttribute('src');v.load();m.hidden=true;document.body.style.overflow='';};
+  document.addEventListener('click',e=>{const el=e.target.closest('[data-v]');if(el){e.preventDefault();v.src=el.dataset.v;b.textContent=el.dataset.t||'';m.hidden=false;document.body.style.overflow='hidden';v.play().catch(()=>{});return;}
+    if(e.target===m||e.target.closest('.kapat'))kapat();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)kapat();});})();
+</script>
+
 <footer>
   <div class="wrap">
     <a href="#" class="brand"><img src="img/ikon.png" alt="">MEVZUMUZ <span>SİNEMA</span></a>
@@ -652,7 +679,7 @@ function konuAc(etiketler,baslik){const k=etiketler.split(',');
 fetch('/yayin.json').then(r=>r.json()).then(l=>{const simdi=new Date(),AYK=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
   const tz=z=>{const d=new Date(z);return `${d.getDate()} ${AYK[d.getMonth()]} · ${z.slice(11,16)}`};
   const kart=(v,yakin)=>{const ic=`${v.kapak?`<img src="/${v.kapak}" alt="" loading="lazy">`:`<div class="bos">YAKINDA</div>`}<div class="bilgi2"><span class="tz">${tz(v.zaman)}</span><b>${yzE(v.baslik)}</b></div>`;
-    const href=v.youtube||'https://www.instagram.com/mevzumuzsinema/';
+    const href=v.youtube||'https://www.instagram.com/mevzumuzsinema/';if(!yakin&&v.video)return `<a href="#" data-v="/${v.video}" data-t="${yzE(v.baslik)}">${ic}</a>`;
     return yakin?`<div class="k yeni">${ic}</div>`:`<a href="${href}" target="_blank" rel="noopener">${ic}</a>`};
   const yk=l.filter(v=>new Date(v.zaman)>simdi).slice(0,12), yd=l.filter(v=>new Date(v.zaman)<=simdi).reverse();
   document.getElementById('yakinda').innerHTML=yk.map(v=>kart(v,true)).join('')||'<p style="color:var(--gr)">Yeni videolar hazırlanıyor.</p>';
