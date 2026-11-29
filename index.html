@@ -202,7 +202,11 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
 .hafta .tarih small{display:block;font:700 11px "JetBrains Mono",monospace;color:var(--gr);letter-spacing:.12em;margin-top:6px}
 .filmler{display:flex;flex-wrap:wrap;gap:10px}
 .film{display:flex;flex-direction:column;gap:4px;padding:13px 18px 13px 16px;border-radius:12px;background:rgba(13,22,38,.82);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1);border-left:4px solid #f2c14e;color:#fff;min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.film b{font:700 18px/1.25 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.01em;color:#fff}
+.film b{font:800 19px/1.2 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.film{position:relative;overflow:hidden;transition:transform .2s,border-color .2s;background:linear-gradient(135deg,rgba(22,34,58,.95),rgba(13,22,38,.9))}
+.film::after{content:"";position:absolute;right:-18px;top:-18px;width:60px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,193,78,.18),transparent)}
+.film:hover{transform:translateY(-3px)}
+.film span{align-self:flex-start;background:rgba(255,255,255,.08);padding:3px 8px;border-radius:999px}
 .film span{font:600 11px "JetBrains Mono",monospace;letter-spacing:.08em;color:#c9d0dc;text-transform:uppercase}
 .film.yerli{border-left-color:#e2584c}
 .film.dijital{border-left-color:#5abeb4}
@@ -262,6 +266,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
 .topic{position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--card) var(--bgimg) center/cover;isolation:isolate;transition:transform .25s}
 .topic::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,22,38,.2) 0%,rgba(13,22,38,.92) 62%)}
 .topic:hover{transform:translateY(-4px)}
+.topic{cursor:pointer}.topic::after{content:"Videoları gör →";position:relative;margin-top:12px;font:700 12px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--y)}
 .topics{grid-template-columns:repeat(5,1fr)}
 .topic p{color:#d3d9e3}
 .uzun{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:center}
@@ -433,13 +438,22 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
       <a class="manset" href="/yazi/" style="--img:url(img/hero_projektor.jpg)"><div class="ic"><span class="etk">MEVZU</span><h3>Yazılar yükleniyor…</h3></div></a>
       <div class="liste"></div>
     </div>
-    <p style="margin-top:20px"><a href="/yazi/" class="btn btn-o">Tüm yazılar →</a></p>
+    <p id="konu-not" style="margin-top:16px;color:var(--gr);font-size:14px"></p>
+    <p style="margin-top:12px"><a href="/yazi/" class="btn btn-o">Tüm yazılar →</a></p>
   </div>
 <script>
-fetch('/yazilar.json').then(r=>r.json()).then(l=>{if(!l.length)return;const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const kap=n=>`/img/gun${String(n).padStart(2,'0')}.jpg`, m=l[0], d=document.getElementById('dergi');
-d.querySelector('.manset').outerHTML=`<a class="manset" href="/yazi/${m.slug}.html" style="--img:url(${kap(m.no)})"><div class="ic"><span class="etk">${e(m.etiket)}</span><h3>${e(m.baslik)}</h3>${m.ozet?`<p>${e(m.ozet)}</p>`:''}</div></a>`;
-d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug}.html"><img src="${kap(y.no)}" alt="" loading="lazy"><span><small>${e(y.etiket)}</small><b>${e(y.baslik)}</b></span></a>`).join('');}).catch(()=>{});
+/* Mevzular: dergi düzeni + konu filtresi (Konular kutularına tıklayınca çalışır) */
+let YZ=[];
+const yzE=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])), yzKap=n=>`/img/gun${String(n).padStart(2,'0')}.jpg`;
+function dergiCiz(l,baslik){const d=document.getElementById('dergi'),not=document.getElementById('konu-not');
+  not.innerHTML=baslik?`Konu: <b>${yzE(baslik)}</b> · <a href="#yazilar" onclick="dergiCiz(YZ);return false">tümünü göster</a>`:'';
+  if(!l.length){d.innerHTML=`<div class="manset" style="--img:url(img/hd_kamera.jpg)"><div class="ic"><span class="etk">YAKINDA</span><h3>Bu konudaki videolar çok yakında burada.</h3><p>İlk sen görmek için Instagram'da takip et: @mevzumuzsinema</p></div></div><div class="liste"></div>`;return;}
+  const m=l[0];
+  d.innerHTML=`<a class="manset" href="/yazi/${m.slug}.html" style="--img:url(${yzKap(m.no)})"><div class="ic"><span class="etk">${yzE(m.etiket)}</span><h3>${yzE(m.baslik)}</h3>${m.ozet?`<p>${yzE(m.ozet)}</p>`:''}</div></a><div class="liste">${l.slice(1,5).map(y=>`<a href="/yazi/${y.slug}.html"><img src="${yzKap(y.no)}" alt="" loading="lazy"><span><small>${yzE(y.etiket)}</small><b>${yzE(y.baslik)}</b></span></a>`).join('')}</div>`;}
+fetch('/yazilar.json').then(r=>r.json()).then(l=>{YZ=l;if(l.length)dergiCiz(l);}).catch(()=>{});
+function konuAc(etiketler,baslik){const k=etiketler.split(',');
+  const b=document.querySelector('.sekmeler button[data-p=yazilar]'); if(b) b.click();
+  dergiCiz(YZ.filter(y=>k.some(t=>y.etiket.includes(t))),baslik);}
 </script>
 </section>
 
@@ -478,11 +492,11 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
       <h2>Perdenin <span class="y">arkasında</span> kalanları.</h2>
     </div>
     <div class="topics rv">
-      <div class="topic" style="--bgimg:url(img/hd_set.jpg)"><div class="ic">🎬</div><h3>Kamera arkası</h3><p>O sahne nasıl çekildi, sette neler yaşandı, hangi oyuncu son anda değişti?</p></div>
-      <div class="topic" style="--bgimg:url(img/t_gise.jpg)"><div class="ic">💰</div><h3>Gişe ve para</h3><p>Bir film ne kazanmalı ki zarar etmesin? Dizi bölümü neden 40 milyon TL?</p></div>
-      <div class="topic" style="--bgimg:url(img/t_dizi.jpg)"><div class="ic">📺</div><h3>Dizi dünyası</h3><p>Türk dizileri neden bu kadar uzun? Sezon finalleri neden hep merakta bırakır?</p></div>
-      <div class="topic" style="--bgimg:url(img/hd_sinemamuzesi.jpg)"><div class="ic">🇹🇷</div><h3>Yeşilçam</h3><p>Türk sinemasının adı, efsaneleri ve unutulmuş hikâyeleri.</p></div>
-      <div class="topic" style="--bgimg:url(img/t_mekan.jpg)"><div class="ic">📍</div><h3>Çekim yerleri</h3><p>Pamukkale'den İstanbul'a: Hollywood Türkiye'de neler çekti, setler nerede kuruldu?</p></div>
+      <div class="topic" role="button" tabindex="0" onclick="konuAc('SET,KAMERA','Kamera arkası')" style="--bgimg:url(img/hd_set.jpg)"><div class="ic">🎬</div><h3>Kamera arkası</h3><p>O sahne nasıl çekildi, sette neler yaşandı, hangi oyuncu son anda değişti?</p></div>
+      <div class="topic" role="button" tabindex="0" onclick="konuAc('GİŞE,SİNEMA','Gişe ve para')" style="--bgimg:url(img/t_gise.jpg)"><div class="ic">💰</div><h3>Gişe ve para</h3><p>Bir film ne kazanmalı ki zarar etmesin? Dizi bölümü neden 40 milyon TL?</p></div>
+      <div class="topic" role="button" tabindex="0" onclick="konuAc('DİZİ','Dizi dünyası')" style="--bgimg:url(img/t_dizi.jpg)"><div class="ic">📺</div><h3>Dizi dünyası</h3><p>Türk dizileri neden bu kadar uzun? Sezon finalleri neden hep merakta bırakır?</p></div>
+      <div class="topic" role="button" tabindex="0" onclick="konuAc('TÜRK SİNEMASI,YEŞİLÇAM','Yeşilçam')" style="--bgimg:url(img/hd_sinemamuzesi.jpg)"><div class="ic">🇹🇷</div><h3>Yeşilçam</h3><p>Türk sinemasının adı, efsaneleri ve unutulmuş hikâyeleri.</p></div>
+      <div class="topic" role="button" tabindex="0" onclick="konuAc('SET,MEKAN','Çekim yerleri')" style="--bgimg:url(img/t_mekan.jpg)"><div class="ic">📍</div><h3>Çekim yerleri</h3><p>Pamukkale'den İstanbul'a: Hollywood Türkiye'de neler çekti, setler nerede kuruldu?</p></div>
     </div>
   </div>
 </section>
