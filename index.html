@@ -51,7 +51,7 @@ nav ul a:hover{color:var(--wh)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn-y{background:var(--y);color:#1a1405}
-.nav-cta{white-space:nowrap}
+.nav-cta{white-space:nowrap;margin-left:auto}
 .nav-cta .sm{display:none}
 .btn-o{border:1.5px solid var(--line);color:var(--wh)}
 .btn-o:hover{border-color:var(--y)}
@@ -336,12 +336,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
 <nav>
   <div class="wrap">
     <a href="#" class="brand"><img src="img/ikon.png" alt="">MEVZUMUZ <span>SİNEMA</span></a>
-    <ul>
-      <li><a href="#videolar">Videolar</a></li>
-      <li><a href="/yazi/">Yazılar</a></li>
-      <li><a href="#konular">Konular</a></li>
-      <li><a href="#is-birligi">İş birliği</a></li>
-    </ul>
+
     <a href="#iletisim" class="btn btn-y nav-cta"><span class="lg">Reklam &amp; iş birliği</span><span class="sm">İletişim</span></a>
   </div>
 </nav>
@@ -349,17 +344,17 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
   <span><b>GÜNDEM</b>Dizilerde maliyet krizi: bir bölüm 40 milyon TL</span><span><b>1 ARA</b>Susuz Yaz · Kanal D</span><span><b>4 ARA</b>2 Aile Arasında</span><span><b>11 ARA</b>Hayalet Şarkısı · Fatih Akın</span><span><b>17 ARA</b>Sonra Gözler Görür · Netflix</span><span><b>18 ARA</b>Dune: Bölüm Üç</span><span><b>25 ARA</b>Rafadan Tayfa: Gordion</span><span><b>1 OCA</b>Hüddam: Ahid · Kazım</span><span><b>15 OCA</b>Arıcı 2 · Angry Birds 3</span><span><b>22 OCA</b>Jumanji: Büyük Kaçış</span>
   <span><b>GÜNDEM</b>Dizilerde maliyet krizi: bir bölüm 40 milyon TL</span><span><b>1 ARA</b>Susuz Yaz · Kanal D</span><span><b>4 ARA</b>2 Aile Arasında</span><span><b>11 ARA</b>Hayalet Şarkısı · Fatih Akın</span><span><b>17 ARA</b>Sonra Gözler Görür · Netflix</span><span><b>18 ARA</b>Dune: Bölüm Üç</span><span><b>25 ARA</b>Rafadan Tayfa: Gordion</span><span><b>1 OCA</b>Hüddam: Ahid · Kazım</span><span><b>15 OCA</b>Arıcı 2 · Angry Birds 3</span><span><b>22 OCA</b>Jumanji: Büyük Kaçış</span>
 </div></div>
-<nav class="sekmeler" aria-label="Kategoriler"><div class="wrap" role="tablist">
-  <button role="tab" data-p="yazilar" aria-selected="true">Mevzular</button>
-  <button role="tab" data-p="yayin" aria-selected="false">Yayın takvimi</button>
-  <button role="tab" data-p="vizyon" aria-selected="false">Vizyon takvimi</button>
-  <button role="tab" data-p="diziler" aria-selected="false">Yeni diziler</button>
-  <button role="tab" data-p="bilgi" aria-selected="false">Rakamlarla sinema</button>
-  <button role="tab" data-p="uzun" aria-selected="false">Uzun videolar</button>
+<nav class="sekmeler" aria-label="Bölümler"><div class="wrap">
+  <button data-p="videolar">Videolar</button>
+  <button data-p="yayin">Yayın takvimi</button>
+  <button data-p="vizyon">Vizyon</button>
+  <button data-p="diziler">Diziler</button>
+  <button data-p="yazilar">Mevzular</button>
+  <button data-p="is-birligi">İş birliği</button>
 </div></nav>
 
 <header class="hero">
-  <div class="tema-rozet" id="tema-rozet" hidden></div>
+  <div class="tema-rozet" id="tema-rozet"></div>
   <div class="wrap">
     <div>
       <span class="kicker">Sinema bizim mevzumuz</span>
@@ -433,7 +428,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
 
 
 <div id="kategori-icerik"></div>
-<section class="pane fotolu" id="yayin" style="--b:url(img/hd_tiyatro.jpg)" hidden>
+<section class="pane fotolu" id="yayin" style="--b:url(img/hd_tiyatro.jpg)">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Yayın takvimi</span>
@@ -448,7 +443,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
   </div>
 </section>
 
-<section class="pane vizyon" id="vizyon" hidden>
+<section class="pane vizyon" id="vizyon">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Vizyon takvimi · Aralık 2026 – Ocak 2027</span>
@@ -462,7 +457,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
   </div>
 </section>
 
-<section class="pane fotolu" id="diziler" style="--b:url(img/t_dizi.jpg)" hidden>
+<section class="pane fotolu" id="diziler" style="--b:url(img/t_dizi.jpg)">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Yeni başlayan diziler · Aralık 2026</span>
@@ -498,12 +493,12 @@ function dergiCiz(l,baslik){const d=document.getElementById('dergi'),not=documen
   d.innerHTML=`<a class="manset" href="/yazi/${m.slug}.html" style="--img:url(${yzKap(m.no)})"><div class="ic"><span class="etk">${yzE(m.etiket)}</span><h3>${yzE(m.baslik)}</h3>${m.ozet?`<p>${yzE(m.ozet)}</p>`:''}</div></a><div class="liste">${l.slice(1,5).map(y=>`<a href="/yazi/${y.slug}.html"><img src="${yzKap(y.no)}" alt="" loading="lazy"><span><small>${yzE(y.etiket)}</small><b>${yzE(y.baslik)}</b></span></a>`).join('')}</div>`;}
 fetch('/yazilar.json').then(r=>r.json()).then(l=>{YZ=l;if(l.length)dergiCiz(l);}).catch(()=>{});
 function konuAc(etiketler,baslik){const k=etiketler.split(',');
-  const b=document.querySelector('.sekmeler button[data-p=yazilar]'); if(b) b.click();
+  ac('yazilar');
   dergiCiz(YZ.filter(y=>k.some(t=>y.etiket.includes(t))),baslik);}
 </script>
 </section>
 
-<section class="pane fotolu" id="bilgi" style="--b:url(img/t_gise.jpg)" hidden>
+<section class="pane fotolu" id="bilgi" style="--b:url(img/t_gise.jpg)">
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Biliyor muydun?</span>
@@ -518,7 +513,7 @@ function konuAc(etiketler,baslik){const k=etiketler.split(',');
   </div>
 </section>
 
-<section class="pane" id="uzun" hidden>
+<section class="pane" id="uzun">
   <div class="wrap uzun rv">
     <div class="ekran"><iframe src="https://www.youtube-nocookie.com/embed/vTlKiVZ1A0M" title="Mevzumuz Sinema uzun video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     <div>
@@ -655,14 +650,15 @@ fetch('/yayin.json').then(r=>r.json()).then(l=>{const simdi=new Date(),AYK=["Oca
   document.getElementById('yakinda').innerHTML=yk.map(v=>kart(v,true)).join('')||'<p style="color:var(--gr)">Yeni videolar hazırlanıyor.</p>';
   document.getElementById('yayinda').innerHTML=yd.map(v=>kart(v,false)).join('');}).catch(()=>{});/* Kategori sekmeleri: tek seferde bir bölüm göster */
 (function(){
-  const btns=[...document.querySelectorAll('.sekmeler button')];
-  function ac(id,kaydir){btns.forEach(b=>{const on=b.dataset.p===id;b.setAttribute('aria-selected',String(on));if(on){const w=b.parentElement;w.scrollTo({left:b.offsetLeft-(w.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}});
-    document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!==id);
-    if(kaydir){const p=document.getElementById(id);window.scrollTo({top:p.getBoundingClientRect().top+scrollY-140,behavior:'smooth'});}
-    try{history.replaceState(null,'','#'+id)}catch(e){}}
-  btns.forEach(b=>b.addEventListener('click',()=>ac(b.dataset.p,true)));
-  const h=location.hash.slice(1); if(btns.some(b=>b.dataset.p===h)) ac(h,false);
-  document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1); if(btns.some(b=>b.dataset.p===id)) a.addEventListener('click',e=>{e.preventDefault();ac(id,true)});});
+  const btns=[...document.querySelectorAll('.sekmeler button')], ids=btns.map(b=>b.dataset.p);
+  const isaretle=id=>btns.forEach(b=>{const on=b.dataset.p===id;b.setAttribute('aria-selected',String(on));if(on){const w=b.parentElement;w.scrollTo({left:b.offsetLeft-(w.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}});
+  const git=id=>{const p=document.getElementById(id);if(p)window.scrollTo({top:p.getBoundingClientRect().top+scrollY-120,behavior:'smooth'});};
+  btns.forEach(b=>b.addEventListener('click',()=>git(b.dataset.p)));
+  window.ac=(id)=>git(id);
+  let son='';
+  const kontrol=()=>{let akt='';for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=170)akt=id;}
+    if(akt!==son){son=akt;isaretle(akt);}};
+  addEventListener('scroll',kontrol,{passive:true});kontrol();
 })();
 /* Dönemsel temalar: tarih aralığına girince açılış fotoğrafı, renk ve rozet değişir.
    Fotoğraflar lisanslı (kostüm/fuar/mekân fotoğrafı), atıf rozette yazar. Yeni tema: img/ altına fotoğraf + bu listeye satır. */
@@ -703,7 +699,7 @@ const DIZI=[
   const sinif={y:"",t:" yerli",d:" dijital",n:" belirsiz"};
   const ciz=(liste,id)=>{const bugun=new Date();bugun.setHours(0,0,0,0);
     document.getElementById(id).innerHTML=liste.filter(([t])=>new Date(t+"T00:00")>=bugun-6*864e5).map(([t,f])=>{const d=new Date(t+"T00:00");
-      return `<div class="hafta"><div class="tarih">${d.getDate()} ${AY[d.getMonth()].slice(0,3)}<small>${GN[d.getDay()]}</small></div><div class="filmler">${f.map(([a,n,k])=>`<div class="film${sinif[k]}"><b>${a}</b>${n?`<span>${n}</span>`:""}</div>`).join("")}</div></div>`}).join("")};
+      return `<div class="hafta"><div class="tarih">${d.getDate()} ${AY[d.getMonth()].slice(0,3)}<small>${GN[d.getDay()]}</small></div><div class="filmler">${f.map(([a,n,k,yt])=>`<div class="film${sinif[k]}"><b>${a}</b>${n?`<span>${n}</span>`:""}${yt?`<a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener" style="font:700 12px Inter;color:var(--y);margin-top:4px">▶ Resmî fragman</a>`:""}</div>`).join("")}</div></div>`}).join("")};
   ciz(VIZYON,"haftalar"); ciz(DIZI,"dizi-listesi");
   const sonraki=VIZYON.find(([t])=>new Date(t+"T00:00")>new Date());
   if(sonraki){const gun=Math.ceil((new Date(sonraki[0]+"T00:00")-new Date())/864e5);
