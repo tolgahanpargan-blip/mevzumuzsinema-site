@@ -7,7 +7,13 @@
 <meta name="description" content="Sinema bizim mevzumuz. Her gün bir merak, bir cevap: film ve dizilerin kamera arkası, gişe sırları ve Yeşilçam hikâyeleri. Instagram, TikTok ve YouTube'da.">
 <meta property="og:title" content="Mevzumuz Sinema">
 <meta property="og:description" content="Her gün 1 merak, 1 cevap. Film ve dizilerin bilinmeyen hikâyeleri, kaynaklı bilgilerle.">
-<meta property="og:image" content="img/paylasim.jpg">
+<meta property="og:image" content="https://mevzumuzsinema.com/img/paylasim.jpg">
+<meta property="og:url" content="https://mevzumuzsinema.com/">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mevzumuzsinema.com/">
+<meta name="keywords" content="sinema, film, dizi, Yeşilçam, gişe, kamera arkası, Türk sineması, film bilgileri, Mevzumuz Sinema">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mevzumuzsinema.com/#org","name":"Mevzumuz Sinema","url":"https://mevzumuzsinema.com/","logo":"https://mevzumuzsinema.com/img/logo.png","email":"mevzumuzsinema@gmail.com","sameAs":["https://www.instagram.com/mevzumuzsinema/","https://www.tiktok.com/@mevzumuzsinema","https://www.youtube.com/@mevzumuzsinema","https://x.com/mevzumuzsinema"]},{"@type":"WebSite","name":"Mevzumuz Sinema","url":"https://mevzumuzsinema.com/","inLanguage":"tr","publisher":{"@id":"https://mevzumuzsinema.com/#org"}}]}</script>
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d1626">
 <link rel="icon" href="img/favicon.png">
@@ -185,6 +191,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <a href="#" class="brand"><img src="img/ikon.png" alt="">MEVZUMUZ <span>SİNEMA</span></a>
     <ul>
       <li><a href="#videolar">Videolar</a></li>
+      <li><a href="/yazi/">Yazılar</a></li>
       <li><a href="#konular">Konular</a></li>
       <li><a href="#is-birligi">İş birliği</a></li>
     </ul>
@@ -256,6 +263,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <!--/VIDEOLAR-->
     </div>
   </div>
+</section>
+
+<section id="yazilar" style="padding-top:0">
+<div class="wrap">
+<h2>Son <span class="y">mevzular</span>.</h2>
+<p style="color:var(--gr);margin:10px 0 22px">Her videonun kaynaklı yazısı. Okuyup paylaşabilirsin.</p>
+<div id="yazi-listesi" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px"></div>
+<p style="margin-top:18px"><a href="/yazi/" style="color:var(--y);font-weight:600">Tüm yazılar →</a></p>
+</div>
+<script>
+fetch('/yazilar.json').then(r=>r.json()).then(l=>{const el=document.getElementById('yazi-listesi');
+el.innerHTML=l.slice(0,6).map(y=>`<a href="/yazi/${y.slug}.html" style="display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;color:var(--wh);text-decoration:none"><img src="/img/gun${String(y.no).padStart(2,'0')}.jpg" alt="" loading="lazy" style="width:56px;height:100px;object-fit:cover;border-radius:10px"><span><small style="color:var(--y);font-weight:700;font-size:11px;letter-spacing:.05em">${y.etiket}</small><br><b style="font-size:15px">${y.baslik}</b></span></a>`).join('');}).catch(()=>{});
+</script>
 </section>
 
 <section id="konular" style="padding-top:0">
