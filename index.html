@@ -349,7 +349,12 @@ button.vid{width:100%}
 .izle .kutu{position:relative;width:min(420px,100%);max-height:92vh;display:flex;flex-direction:column;gap:10px}
 .izle video{width:100%;max-height:82vh;aspect-ratio:9/16;background:#000;border-radius:18px;object-fit:contain}
 .izle .bas{font:700 16px "Bricolage Grotesque",sans-serif;color:#fff}
-.izle .kapat{position:absolute;top:-6px;right:-6px;width:42px;height:42px;border-radius:50%;border:0;background:var(--y);color:#1a1405;font:800 20px Inter;cursor:pointer;z-index:2}</style>
+.izle .kapat{position:absolute;top:-6px;right:-6px;width:42px;height:42px;border-radius:50%;border:0;background:var(--y);color:#1a1405;font:800 20px Inter;cursor:pointer;z-index:2}/* dönen arka plan videoları */
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity 1.2s ease}
+.hero-vid.on{opacity:.6}
+.hero::before{z-index:1}
+.hero .wrap{z-index:2}
+.hero.videolu{--hero:linear-gradient(transparent,transparent)}</style>
 </head>
 <body>
 
@@ -365,15 +370,15 @@ button.vid{width:100%}
   <span><b>GÜNDEM</b>Dizilerde maliyet krizi: bir bölüm 40 milyon TL</span><span><b>1 ARA</b>Susuz Yaz · Kanal D</span><span><b>4 ARA</b>2 Aile Arasında</span><span><b>11 ARA</b>Hayalet Şarkısı · Fatih Akın</span><span><b>17 ARA</b>Sonra Gözler Görür · Netflix</span><span><b>18 ARA</b>Dune: Bölüm Üç</span><span><b>25 ARA</b>Rafadan Tayfa: Gordion</span><span><b>1 OCA</b>Hüddam: Ahid · Kazım</span><span><b>15 OCA</b>Arıcı 2 · Angry Birds 3</span><span><b>22 OCA</b>Jumanji: Büyük Kaçış</span>
 </div></div>
 <nav class="sekmeler" aria-label="Bölümler"><div class="wrap">
+  <button data-p="yazilar">Mevzular</button>
   <button data-p="videolar">Videolar</button>
   <button data-p="yayin">Yayın takvimi</button>
   <button data-p="vizyon">Vizyon</button>
   <button data-p="diziler">Diziler</button>
-  <button data-p="yazilar">Mevzular</button>
   <button data-p="is-birligi">İş birliği</button>
 </div></nav>
 
-<header class="hero">
+<header class="hero"><video class="hero-vid" muted playsinline preload="auto" aria-hidden="true"></video><video class="hero-vid" muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="tema-rozet" id="tema-rozet"></div>
   <div class="wrap">
     <div>
@@ -422,6 +427,36 @@ button.vid{width:100%}
 </header>
 
 <div class="strip"></div>
+
+<section class="pane fotolu" id="yazilar" style="--b:url(img/hd_kamera.jpg)">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker">Bu haftanın mevzusu</span>
+      <h2>Son <span class="y">mevzular</span></h2>
+      <p>Her videonun kaynaklı yazısı burada. Oku, paylaş, yorumlarda tartışalım.</p>
+    </div>
+    <div class="dergi rv" id="dergi">
+      <a class="manset" href="/yazi/" style="--img:url(img/hero_projektor.jpg)"><div class="ic"><span class="etk">MEVZU</span><h3>Yazılar yükleniyor…</h3></div></a>
+      <div class="liste"></div>
+    </div>
+    <p id="konu-not" style="margin-top:16px;color:var(--gr);font-size:14px"></p>
+    <p style="margin-top:12px"><a href="/yazi/" class="btn btn-o">Tüm yazılar →</a></p>
+  </div>
+<script>
+/* Mevzular: dergi düzeni + konu filtresi (Konular kutularına tıklayınca çalışır) */
+let YZ=[];
+const yzE=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])), yzKap=n=>`/img/gun${String(n).padStart(2,'0')}.jpg`;
+function dergiCiz(l,baslik){const d=document.getElementById('dergi'),not=document.getElementById('konu-not');
+  not.innerHTML=baslik?`Konu: <b>${yzE(baslik)}</b> · <a href="#yazilar" onclick="dergiCiz(YZ);return false">tümünü göster</a>`:'';
+  if(!l.length){d.innerHTML=`<div class="manset" style="--img:url(img/hd_kamera.jpg)"><div class="ic"><span class="etk">YAKINDA</span><h3>Bu konudaki videolar çok yakında burada.</h3><p>İlk sen görmek için Instagram'da takip et: @mevzumuzsinema</p></div></div><div class="liste"></div>`;return;}
+  const m=l[0];
+  d.innerHTML=`<a class="manset" href="/yazi/${m.slug}.html" style="--img:url(${yzKap(m.no)})"><div class="ic"><span class="etk">${yzE(m.etiket)}</span><h3>${yzE(m.baslik)}</h3>${m.ozet?`<p>${yzE(m.ozet)}</p>`:''}</div></a><div class="liste">${l.slice(1,5).map(y=>`<a href="/yazi/${y.slug}.html"><img src="${yzKap(y.no)}" alt="" loading="lazy"><span><small>${yzE(y.etiket)}</small><b>${yzE(y.baslik)}</b></span></a>`).join('')}</div>`;}
+fetch('/yazilar.json').then(r=>r.json()).then(l=>{YZ=l;if(l.length)dergiCiz(l);}).catch(()=>{});
+function konuAc(etiketler,baslik){const k=etiketler.split(',');
+  ac('yazilar');
+  dergiCiz(YZ.filter(y=>k.some(t=>y.etiket.includes(t))),baslik);}
+</script>
+</section>
 
 <section id="videolar" class="fotolu" style="--b:url(img/hd_perde.jpg)">
   <div class="wrap">
@@ -488,35 +523,7 @@ button.vid{width:100%}
   </div>
 </section>
 
-<section class="pane fotolu" id="yazilar" style="--b:url(img/hd_kamera.jpg)">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="kicker">Bu haftanın mevzusu</span>
-      <h2>Son <span class="y">mevzular</span></h2>
-      <p>Her videonun kaynaklı yazısı burada. Oku, paylaş, yorumlarda tartışalım.</p>
-    </div>
-    <div class="dergi rv" id="dergi">
-      <a class="manset" href="/yazi/" style="--img:url(img/hero_projektor.jpg)"><div class="ic"><span class="etk">MEVZU</span><h3>Yazılar yükleniyor…</h3></div></a>
-      <div class="liste"></div>
-    </div>
-    <p id="konu-not" style="margin-top:16px;color:var(--gr);font-size:14px"></p>
-    <p style="margin-top:12px"><a href="/yazi/" class="btn btn-o">Tüm yazılar →</a></p>
-  </div>
-<script>
-/* Mevzular: dergi düzeni + konu filtresi (Konular kutularına tıklayınca çalışır) */
-let YZ=[];
-const yzE=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])), yzKap=n=>`/img/gun${String(n).padStart(2,'0')}.jpg`;
-function dergiCiz(l,baslik){const d=document.getElementById('dergi'),not=document.getElementById('konu-not');
-  not.innerHTML=baslik?`Konu: <b>${yzE(baslik)}</b> · <a href="#yazilar" onclick="dergiCiz(YZ);return false">tümünü göster</a>`:'';
-  if(!l.length){d.innerHTML=`<div class="manset" style="--img:url(img/hd_kamera.jpg)"><div class="ic"><span class="etk">YAKINDA</span><h3>Bu konudaki videolar çok yakında burada.</h3><p>İlk sen görmek için Instagram'da takip et: @mevzumuzsinema</p></div></div><div class="liste"></div>`;return;}
-  const m=l[0];
-  d.innerHTML=`<a class="manset" href="/yazi/${m.slug}.html" style="--img:url(${yzKap(m.no)})"><div class="ic"><span class="etk">${yzE(m.etiket)}</span><h3>${yzE(m.baslik)}</h3>${m.ozet?`<p>${yzE(m.ozet)}</p>`:''}</div></a><div class="liste">${l.slice(1,5).map(y=>`<a href="/yazi/${y.slug}.html"><img src="${yzKap(y.no)}" alt="" loading="lazy"><span><small>${yzE(y.etiket)}</small><b>${yzE(y.baslik)}</b></span></a>`).join('')}</div>`;}
-fetch('/yazilar.json').then(r=>r.json()).then(l=>{YZ=l;if(l.length)dergiCiz(l);}).catch(()=>{});
-function konuAc(etiketler,baslik){const k=etiketler.split(',');
-  ac('yazilar');
-  dergiCiz(YZ.filter(y=>k.some(t=>y.etiket.includes(t))),baslik);}
-</script>
-</section>
+
 
 <section class="pane fotolu" id="bilgi" style="--b:url(img/t_gise.jpg)">
   <div class="wrap">
@@ -651,6 +658,22 @@ function konuAc(etiketler,baslik){const k=etiketler.split(',');
 </section>
 
 <a class="fab" href="https://ig.me/m/mevzumuzsinema" target="_blank" rel="noopener" aria-label="Instagram'dan mesaj gönder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>Bize yaz</span></a>
+
+<script>
+/* Açılış arka planı: videolar sırayla, yumuşak geçişle döner (mısır yiyen çiftle başlar). Tema dönemlerinde ve "hareket azalt" ayarında fotoğraf kalır. */
+(function(){
+  const h=document.querySelector('.hero'); if(!h||h.classList.contains('temali')||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const LISTE=['cift_misir','seyirci_bizim','tek_seyirci','geri_sayim','projektor_yakin','modern_salon','film_seridi3d','misir_kase','kirmizi_perde'].map(a=>'v/arka_'+a+'.mp4');
+  const [a,b]=h.querySelectorAll('.hero-vid'); let i=0;
+  a.addEventListener('playing',()=>{h.classList.add('videolu');},{once:true});
+  a.src=LISTE[0]; a.play().catch(()=>{}); a.classList.add('on'); b.src=LISTE[1];
+  [a,b].forEach(v=>v.addEventListener('ended',()=>{
+    i=(i+1)%LISTE.length; const s=v===a?b:a;
+    s.currentTime=0; s.play().catch(()=>{}); s.classList.add('on'); v.classList.remove('on');
+    setTimeout(()=>{v.src=LISTE[(i+1)%LISTE.length];},1300);
+  }));
+})();
+</script>
 
 <div class="izle" id="izle" hidden role="dialog" aria-modal="true" aria-label="Video">
   <div class="kutu">
