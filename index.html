@@ -166,7 +166,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;text-transform:none;letter-spacing:-.01em;font-size:.82em}
 .hero h1 .y{display:block;font-size:.6em;line-height:1.05;margin-top:.12em}
 .kicker{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.96) 0%,rgba(8,13,24,.8) 42%,rgba(8,13,24,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%),url("img/hero_makara.jpg") right center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.96) 0%,rgba(8,13,24,.8) 42%,rgba(8,13,24,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%),url("img/bg_salon.jpg") center 40%/cover}
+/* fotoğraf bantları ve fotoğraflı bölümler */
+.bant{position:relative;min-height:340px;display:grid;place-items:center;text-align:center;padding:70px 20px;background:var(--b) center/cover fixed;isolation:isolate;border-block:1px solid var(--line)}
+.bant::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,22,38,.92),rgba(13,22,38,.55) 50%,rgba(13,22,38,.92))}
+.bant h2{font:400 clamp(48px,7.5vw,108px)/.9 "Bebas Neue",Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.bant p{font:800 italic clamp(20px,2.4vw,30px)/1.2 "Playfair Display",serif;color:var(--y);margin-top:12px}
+.fotolu{position:relative;isolation:isolate}
+.fotolu::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(13,22,38,.86) 18%,rgba(13,22,38,.86) 82%,var(--bg) 100%),var(--b) center/cover}
+@media (max-width:980px){.bant{background-attachment:scroll}}
 /* kategori sekmeleri */
 .sekmeler{position:sticky;top:68px;z-index:40;background:rgba(13,22,38,.92);backdrop-filter:blur(10px);border-block:1px solid var(--line)}
 .sekmeler .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
@@ -353,7 +361,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
 
 <div class="strip"></div>
 
-<section id="videolar">
+<section id="videolar" class="fotolu" style="--b:url(img/bg_perde.jpg)">
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Videolarımız</span>
@@ -372,6 +380,8 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
     </div>
   </div>
 </section>
+
+<div class="bant" style="--b:url(img/bg_serit.jpg)"><div><h2>Her gün 1 merak, 1 cevap</h2><p>kaynağıyla, 60 saniyede</p></div></div>
 
 <nav class="sekmeler" aria-label="Kategoriler"><div class="wrap" role="tablist">
   <button role="tab" data-p="yazilar" aria-selected="true">📰 Mevzular</button>
@@ -395,7 +405,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
   </div>
 </section>
 
-<section class="pane" id="diziler" hidden>
+<section class="pane fotolu" id="diziler" style="--b:url(img/t_dizi.jpg)" hidden>
   <div class="wrap">
     <div class="head">
       <span class="kicker">Yeni başlayan diziler · Aralık 2026</span>
@@ -406,7 +416,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
   </div>
 </section>
 
-<section class="pane" id="yazilar">
+<section class="pane fotolu" id="yazilar" style="--b:url(img/t_kamera2.jpg)">
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Bu haftanın mevzusu</span>
@@ -427,7 +437,7 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
 </script>
 </section>
 
-<section class="pane" id="bilgi" hidden>
+<section class="pane fotolu" id="bilgi" style="--b:url(img/t_gise.jpg)" hidden>
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Biliyor muydun?</span>
@@ -455,7 +465,7 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
   </div>
 </section>
 
-<section id="konular" style="padding-top:0">
+<section id="konular" class="fotolu" style="--b:url(img/bg_koltuk.jpg)">
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Neyi anlatıyoruz?</span>
@@ -471,7 +481,10 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
   </div>
 </section>
 
-<section style="padding:0 0 70px">
+<div class="bant" style="--b:url(img/t_kamera2.jpg)"><div><h2>Markanız hikâyenin içinde</h2><p>reklam arası değil, perde arkası</p></div></div>
+
+<section style="padding:70px 0">
+
   <div class="wrap">
     <div class="rv" style="position:relative;max-width:760px;margin:0 auto;text-align:center;padding:40px 28px;border:1px solid var(--y);border-radius:var(--r);background:linear-gradient(180deg,rgba(242,193,78,.08),rgba(242,193,78,.02))">
       <span class="kicker" style="justify-content:center">Kurucu marka kampanyası</span>
@@ -482,7 +495,7 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
   </div>
 </section>
 
-<section class="why" id="is-birligi">
+<section class="why fotolu" id="is-birligi" style="--b:url(img/bg_salon.jpg)">
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Neden Mevzumuz Sinema'da reklam?</span>
@@ -498,7 +511,7 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
   </div>
 </section>
 
-<section>
+<section class="fotolu" style="--b:url(img/bg_serit.jpg)">
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Üç iş birliği biçimi</span>
@@ -527,7 +540,9 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
   </div>
 </section>
 
-<section style="padding-top:0">
+<div class="bant" style="--b:url(img/t_set.jpg)"><div><h2>Fikirden yayına</h2><p>metin, seslendirme, kurgu: hepsi bizde</p></div></div>
+
+<section class="fotolu" style="--b:url(img/t_klaket.jpg)">
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Süreç</span>
@@ -559,7 +574,7 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
 <footer>
   <div class="wrap">
     <a href="#" class="brand"><img src="img/ikon.png" alt="">MEVZUMUZ <span>SİNEMA</span></a>
-    <span>© 2026 Mevzumuz Sinema · Videolardaki ve sitedeki görüntüler telifsiz stok görüntülerdir (Pixabay: Pexels, onkelglocke, wernerredlich, StockSnap, stokpic, jdblack ve diğerleri).</span>
+    <span>© 2026 Mevzumuz Sinema · Videolardaki ve sitedeki görüntüler telifsiz stok görüntülerdir (Pixabay: Pexels, onkelglocke, wernerredlich, StockSnap, stokpic, mermyhh, Republica ve diğerleri).</span>
   </div>
 </footer>
 
