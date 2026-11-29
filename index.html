@@ -314,7 +314,22 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
   .nav-cta .sm{display:inline}
   .brand{font-size:16px}
 }
-</style>
+/* === Üst bölüm v2: film şeridi gündem + sade sekmeler === */
+.ticker{background:#06090f;color:#e9e6dc;border:0;position:relative;font:600 12.5px "JetBrains Mono",monospace;letter-spacing:.08em;padding:9px 0}
+.ticker::before,.ticker::after{content:"";position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,transparent 0 10px,#2a3348 10px 20px);opacity:.9}
+.ticker::before{top:2px}.ticker::after{bottom:2px}
+.ticker .ic{padding:6px 0;animation-duration:55s}
+.ticker span{margin:0 30px;opacity:.9}
+.ticker b{background:transparent;color:var(--y);border:1px solid rgba(242,193,78,.6);padding:2px 8px;border-radius:5px;margin-right:10px;font-weight:700}
+.ticker:hover .ic{animation-play-state:paused}
+.sekmeler{background:rgba(13,22,38,.88);border-top:0;border-bottom:1px solid var(--line)}
+.sekmeler .wrap{gap:4px;padding-block:0;justify-content:center}
+.sekmeler button{position:relative;font:600 15px "Bricolage Grotesque",Inter,sans-serif;letter-spacing:0;text-transform:none;color:#aab4c5;background:none;border:0;border-radius:0;padding:15px 16px}
+.sekmeler button::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--y);transform:scaleX(0);transition:transform .2s}
+.sekmeler button:hover{color:#fff;border:0}
+.sekmeler button[aria-selected="true"]{background:none;color:#fff}
+.sekmeler button[aria-selected="true"]::after{transform:scaleX(1)}
+@media (max-width:980px){.sekmeler .wrap{justify-content:flex-start}}</style>
 </head>
 <body>
 
@@ -335,12 +350,12 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
   <span><b>GÜNDEM</b>Dizilerde maliyet krizi: bir bölüm 40 milyon TL</span><span><b>1 ARA</b>Susuz Yaz · Kanal D</span><span><b>4 ARA</b>2 Aile Arasında</span><span><b>11 ARA</b>Hayalet Şarkısı · Fatih Akın</span><span><b>17 ARA</b>Sonra Gözler Görür · Netflix</span><span><b>18 ARA</b>Dune: Bölüm Üç</span><span><b>25 ARA</b>Rafadan Tayfa: Gordion</span><span><b>1 OCA</b>Hüddam: Ahid · Kazım</span><span><b>15 OCA</b>Arıcı 2 · Angry Birds 3</span><span><b>22 OCA</b>Jumanji: Büyük Kaçış</span>
 </div></div>
 <nav class="sekmeler" aria-label="Kategoriler"><div class="wrap" role="tablist">
-  <button role="tab" data-p="yazilar" aria-selected="true">📰 Mevzular</button>
-  <button role="tab" data-p="yayin" aria-selected="false">📅 Yayın takvimi</button>
-  <button role="tab" data-p="vizyon" aria-selected="false">🎬 Vizyon takvimi</button>
-  <button role="tab" data-p="diziler" aria-selected="false">📺 Yeni diziler</button>
-  <button role="tab" data-p="bilgi" aria-selected="false">🔢 Rakamlarla sinema</button>
-  <button role="tab" data-p="uzun" aria-selected="false">▶️ Uzun videolar</button>
+  <button role="tab" data-p="yazilar" aria-selected="true">Mevzular</button>
+  <button role="tab" data-p="yayin" aria-selected="false">Yayın takvimi</button>
+  <button role="tab" data-p="vizyon" aria-selected="false">Vizyon takvimi</button>
+  <button role="tab" data-p="diziler" aria-selected="false">Yeni diziler</button>
+  <button role="tab" data-p="bilgi" aria-selected="false">Rakamlarla sinema</button>
+  <button role="tab" data-p="uzun" aria-selected="false">Uzun videolar</button>
 </div></nav>
 
 <header class="hero">
@@ -364,12 +379,12 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
         <a class="soc" href="https://www.youtube.com/@MevzumuzSinema" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#f2c14e"/><path d="M10 9l5 3-5 3z" fill="#0d1626"/></svg>
           <span><b>YouTube</b><small>@MevzumuzSinema</small></span></a>
-        <a class="soc" href="https://www.facebook.com/mevzumuzsinema" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="#f2c14e"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3H14z"/></svg>
-          <span><b>Facebook</b><small>Mevzumuz Sinema</small></span></a>
         <a class="soc" href="https://x.com/mevzumuzsinema" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="#f2c14e"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>
           <span><b>X</b><small>@mevzumuzsinema</small></span></a>
+        <a class="soc" href="https://www.facebook.com/mevzumuzsinema" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#f2c14e"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3H14z"/></svg>
+          <span><b>Facebook</b><small>Mevzumuz Sinema</small></span></a>
       </div>
     </div>
     <div class="phones" aria-hidden="true">
