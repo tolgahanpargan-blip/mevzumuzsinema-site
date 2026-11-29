@@ -163,8 +163,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .hero h1{font-size:clamp(66px,9.4vw,138px);margin:16px 0 20px}
 .head h2,.sec-t{font-size:clamp(46px,6.2vw,84px)}
 .final h2{font-size:clamp(50px,7vw,100px)}
-h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;text-transform:none;letter-spacing:-.01em;font-size:.82em}
-.hero h1 .y{display:block;font-size:.6em;line-height:1.05;margin-top:.12em}
+h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-shadow:0 0 28px rgba(242,193,78,.35)}
+.hero h1 .y{display:block;font:800 .42em/1.15 "Bricolage Grotesque",Inter,sans-serif;text-transform:none;letter-spacing:-.01em;margin-top:.18em}
 .kicker{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.96) 0%,rgba(8,13,24,.8) 42%,rgba(8,13,24,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%),var(--hero,url("img/hd_salon.jpg")) var(--hero-pos,center 40%)/cover}
 /* dönemsel tema (vizyon haftalarında açılış fotoğrafı ve rozet değişir) */
@@ -176,7 +176,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
 .bant{position:relative;min-height:340px;display:grid;place-items:center;text-align:center;padding:70px 20px;background:var(--b) center/cover fixed;isolation:isolate;border-block:1px solid var(--line)}
 .bant::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,22,38,.92),rgba(13,22,38,.55) 50%,rgba(13,22,38,.92))}
 .bant h2{font:400 clamp(48px,7.5vw,108px)/.9 "Bebas Neue",Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.6)}
-.bant p{font:800 italic clamp(20px,2.4vw,30px)/1.2 "Playfair Display",serif;color:var(--y);margin-top:12px}
+.bant p{font:700 clamp(18px,2.2vw,26px)/1.25 "Bricolage Grotesque",Inter,sans-serif;color:var(--y);margin-top:12px}
 .fotolu{position:relative;isolation:isolate}
 .fotolu::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(13,22,38,.86) 18%,rgba(13,22,38,.86) 82%,var(--bg) 100%),var(--b) center/cover}
 @media (max-width:980px){.bant{background-attachment:scroll}}
@@ -187,7 +187,16 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
 .sekmeler button{flex:none;font:700 13px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gr);background:var(--bg2);border:1px solid var(--line);padding:10px 16px;border-radius:999px;cursor:pointer;transition:.15s}
 .sekmeler button:hover{color:var(--wh);border-color:var(--gr)}
 .sekmeler button[aria-selected="true"]{background:var(--y);color:#1a1405;border-color:var(--y)}
-.pane[hidden]{display:none!important}
+.ytk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.ytk a,.ytk div.k{display:block;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .2s,border-color .2s;color:var(--wh)}
+.ytk a:hover{transform:translateY(-5px);border-color:var(--y)}
+.ytk img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.ytk .bos{aspect-ratio:9/16;display:grid;place-items:center;background:linear-gradient(160deg,#1d2a44,#0d1626);font:400 46px "Bebas Neue";color:var(--y)}
+.ytk .bilgi2{padding:10px 12px 12px}
+.ytk .tz{font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--y)}
+.ytk b{display:block;font:700 15px/1.3 "Bricolage Grotesque",sans-serif;margin-top:4px}
+.ytk .yeni{position:relative}.ytk .yeni::before{content:"YAKINDA";position:absolute;top:10px;left:10px;z-index:1;background:var(--red);color:#fff;font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;padding:4px 8px;border-radius:999px}
+@media (max-width:600px){.ytk{grid-template-columns:repeat(2,1fr);gap:12px}}.pane[hidden]{display:none!important}
 .pane .rv{opacity:1;transform:none}
 .pane{padding:64px 0 80px}
 .pane{animation:belir .35s ease}
@@ -210,6 +219,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
 .film span{font:600 11px "JetBrains Mono",monospace;letter-spacing:.08em;color:#c9d0dc;text-transform:uppercase}
 .film.yerli{border-left-color:#e2584c}
 .film.dijital{border-left-color:#5abeb4}
+.film.belirsiz{border-left-color:#8c98af}
 .lejant{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font:500 12px "JetBrains Mono",monospace;color:var(--gr)}
 .lejant i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media (max-width:600px){.hafta{grid-template-columns:1fr;gap:8px}.film{min-width:0;flex:1 1 100%}}
@@ -231,7 +241,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
 .manset::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 25%,rgba(8,13,24,.95) 78%)}
 .manset .ic{padding:28px}
 .etk{display:inline-block;font:700 11px "JetBrains Mono",monospace;letter-spacing:.12em;background:var(--red);color:#fff;padding:5px 9px;border-radius:5px;margin-bottom:12px}
-.manset h3{font:800 italic clamp(28px,3.2vw,42px)/1.08 "Playfair Display",serif;margin-bottom:10px}
+.manset h3{font:800 clamp(28px,3.2vw,42px)/1.1 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;margin-bottom:10px;text-shadow:0 3px 18px rgba(0,0,0,.6)}
 .manset p{color:#cdd4df;font-size:15px;max-width:520px}
 .liste{display:flex;flex-direction:column;gap:12px}
 .liste a{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--card);transition:border-color .2s,transform .2s}
@@ -396,11 +406,27 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
 
 <nav class="sekmeler" aria-label="Kategoriler"><div class="wrap" role="tablist">
   <button role="tab" data-p="yazilar" aria-selected="true">📰 Mevzular</button>
+  <button role="tab" data-p="yayin" aria-selected="false">📅 Yayın takvimi</button>
   <button role="tab" data-p="vizyon" aria-selected="false">🎬 Vizyon takvimi</button>
   <button role="tab" data-p="diziler" aria-selected="false">📺 Yeni diziler</button>
   <button role="tab" data-p="bilgi" aria-selected="false">🔢 Rakamlarla sinema</button>
   <button role="tab" data-p="uzun" aria-selected="false">▶️ Uzun videolar</button>
 </div></nav>
+
+<section class="pane fotolu" id="yayin" style="--b:url(img/hd_tiyatro.jpg)" hidden>
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Yayın takvimi</span>
+      <h2>Çok <span class="y">yakında</span></h2>
+      <p>Sıradaki videolarımız ve yayın saatleri. Instagram, TikTok, YouTube, X ve Facebook'ta aynı gün.</p>
+    </div>
+    <div class="ytk" id="yakinda"></div>
+    <div class="head" style="margin-top:56px">
+      <h2>Yayında <span class="y">olanlar</span></h2>
+    </div>
+    <div class="ytk" id="yayinda"></div>
+  </div>
+</section>
 
 <section class="pane vizyon" id="vizyon" hidden>
   <div class="wrap">
@@ -411,7 +437,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
     </div>
     <div class="geri-sayim" id="geri"></div>
     <div class="haftalar" id="haftalar"></div>
-    <div class="lejant"><span><i style="background:#f2c14e"></i>Yabancı film</span><span><i style="background:#e2584c"></i>Yerli film</span><span><i style="background:#5abeb4"></i>Dijital platform</span></div>
+    <div class="lejant"><span><i style="background:#f2c14e"></i>Yabancı film</span><span><i style="background:#e2584c"></i>Yerli film</span><span><i style="background:#5abeb4"></i>Dijital platform</span><span><i style="background:#8c98af"></i>Diğer</span></div>
     <p style="margin-top:14px;font-size:13px;color:var(--gr)">Kaynak: Box Office Türkiye vizyon takvimi ve dağıtımcı duyuruları.</p>
   </div>
 </section>
@@ -599,7 +625,15 @@ function konuAc(etiketler,baslik){const k=etiketler.split(',');
 </footer>
 
 <script>
-/* Kategori sekmeleri: tek seferde bir bölüm göster */
+/* Yayın takvimi: yayin.json (site_yayin.py üretir) */
+fetch('/yayin.json').then(r=>r.json()).then(l=>{const simdi=new Date(),AYK=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+  const tz=z=>{const d=new Date(z);return `${d.getDate()} ${AYK[d.getMonth()]} · ${z.slice(11,16)}`};
+  const kart=(v,yakin)=>{const ic=`${v.kapak?`<img src="/${v.kapak}" alt="" loading="lazy">`:`<div class="bos">YAKINDA</div>`}<div class="bilgi2"><span class="tz">${tz(v.zaman)}</span><b>${yzE(v.baslik)}</b></div>`;
+    const href=v.youtube||'https://www.instagram.com/mevzumuzsinema/';
+    return yakin?`<div class="k yeni">${ic}</div>`:`<a href="${href}" target="_blank" rel="noopener">${ic}</a>`};
+  const yk=l.filter(v=>new Date(v.zaman)>simdi).slice(0,12), yd=l.filter(v=>new Date(v.zaman)<=simdi).reverse();
+  document.getElementById('yakinda').innerHTML=yk.map(v=>kart(v,true)).join('')||'<p style="color:var(--gr)">Yeni videolar hazırlanıyor.</p>';
+  document.getElementById('yayinda').innerHTML=yd.map(v=>kart(v,false)).join('');}).catch(()=>{});/* Kategori sekmeleri: tek seferde bir bölüm göster */
 (function(){
   const btns=[...document.querySelectorAll('.sekmeler button')];
   function ac(id,kaydir){btns.forEach(b=>{const on=b.dataset.p===id;b.setAttribute('aria-selected',String(on));if(on){const w=b.parentElement;w.scrollTo({left:b.offsetLeft-(w.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}});
@@ -621,16 +655,18 @@ const TEMALAR=[
   h.style.setProperty('--hero',`url("${t.img}")`);h.style.setProperty('--hero-pos',t.pos);h.style.setProperty('--tema',t.renk);h.classList.add('temali');
   const r=document.getElementById('tema-rozet');r.hidden=false;r.innerHTML=`<b>${t.rozet}</b>${t.atif?'<br>'+t.atif:''}`;})();
 function yGun(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-/* Vizyon ve dizi takvimi (tür: y=yabancı, t=yerli, d=dijital) */
+/* Vizyon ve dizi takvimi (tür: y=yabancı, t=yerli, d=dijital, n=belirtilmemiş)
+   Kaynak: boxofficeturkiye.com/takvim (29.11.2026 tam liste). Her pazartesi yeniden kontrol edilir. */
 const VIZYON=[
- ["2026-12-04",[["2 Aile Arasında","Yerli komedi","t"],["Nils ve Uçan Kaz","Animasyon","y"]]],
- ["2026-12-11",[["Hayalet Şarkısı","Fatih Akın","y"],["The Unholy Trinity","Western","y"],["Recep İvedik 8","Disney+","d"]]],
- ["2026-12-18",[["Avengers: Doomsday","Marvel","y"],["Dune: Bölüm Üç","Bilim kurgu","y"]]],
- ["2026-12-25",[["Rafadan Tayfa: Gordion","Yerli animasyon","t"],["Harry Potter (dizi)","HBO Max","d"]]],
- ["2027-01-01",[["Hüddam: Ahid","Yerli korku","t"],["Kazım: Yarım Kalan","Yerli","t"],["Werwulf","Korku","y"],["Düğün Şarkıcısı","Yerli","t"]]],
- ["2027-01-08",[["Behemoth!","","y"],["Günyüzü","Yerli","t"],["Pervaneler","Yerli","t"]]],
- ["2027-01-15",[["Arıcı: Ölüm Kovanı 2","Aksiyon","y"],["Angry Birds Filmi 3","Animasyon","y"],["Kral Şakir: 1001 Gece","Yerli animasyon","t"]]],
- ["2027-01-22",[["Jumanji: Büyük Kaçış","Macera","y"],["Asteriks: Nubia Krallığı","Animasyon","y"],["Lords of War","Aksiyon","y"]]]
+ ["2026-12-04",[["2 Aile Arasında","Komedi","t"],["Vahşi Gece 2","Aksiyon, komedi","y"],["Örümcek-Adam: Yepyeni Bir Gün","Aksiyon, macera","y"],["Nils ve Uçan Kaz","Animasyon","n"],["Kanlı Oyun","Korku","y"],["Karanlıkta Islık Çalanlar","Dram","n"],["Bir Arada Yalnız","Dram","n"],["Okyanus Çetesi: Batık Hazine","Animasyon","n"]]],
+ ["2026-12-11",[["Hayalet Şarkısı","Fatih Akın · dram","y"],["Recep İvedik 8","Disney+","d"],["Dune: Çöl Gezegeni","Yeniden gösterim · IMAX","y"],["Dune: Çöl Gezegeni Bölüm İki","Yeniden gösterim · IMAX","y"],["The Unholy Trinity","Western","n"],["Kadim Mavi","Gerilim, gizem","n"],["Küçük Penguen Pororo: Tatlı Kalesi Macerası","Animasyon","y"],["Seni İstiyorum","Dram, komedi","y"],["Finnik: Görünmezlik Macerası","Animasyon","y"],["Karanlığa Çizilen Adam","Dram","n"]]],
+ ["2026-12-18",[["Avengers: Doomsday","Aksiyon · IMAX","y"],["Dune: Çöl Gezegeni Bölüm Üç","Bilim kurgu","y"],["Her Defa","Dram","y"],["Patiler: Sevimli Kahramanlar","Animasyon","y"],["Yalnız Penguen","Animasyon","n"]]],
+ ["2026-12-25",[["Rafadan Tayfa: Gordion","Animasyon","t"],["Tebbet: Çarpılma","Korku","t"],["Görünmezler: Cin Çarpması","Korku","t"],["Violette","Dram","y"],["Birdenbire","Dram","y"]]],
+ ["2027-01-01",[["Hüddam 7: Ahid","Korku","t"],["Kazım: Yarım Kalan","Biyografi, dram","t"],["Cerrahpaşalılar","Aksiyon","t"],["Werwulf","Gerilim, korku","n"],["Mürekkep","Dram","y"],["Vahşi Orman","Animasyon","y"]]],
+ ["2027-01-08",[["Pervaneler","Komedi","t"],["Behemoth!","Dram, müzik","n"],["Günyüzü","Dram","y"],["Zac Power","Animasyon","n"],["Ralli: Süper Yarışçılar","Animasyon","y"],["The Canyon","Gerilim","n"]]],
+ ["2027-01-15",[["Arıcı: Ölüm Kovanı 2","Aksiyon","y"],["Angry Birds Filmi 3","Animasyon","y"],["Kral Şakir: 1001 Gece","Animasyon","t"],["Prima Facie: İlk Bakışta","Dram","y"],["Fjord","Dram, gerilim","n"]]],
+ ["2027-01-22",[["Jumanji: Büyük Kaçış","Macera","y"],["Sancı: İslamiyet'in Doğuşu","Tarihi dram","t"],["Asteriks: Nubia Krallığı","Animasyon","y"],["Çifte Kumrular","Animasyon","y"],["Reptilian","Aksiyon","n"]]],
+ ["2027-01-29",[["Kandan ve Kemikten Çocuklar","Fantastik · IMAX","y"],["Savaş Tanrısı 2","Aksiyon","y"],["Ababil","Korku","t"],["Acemi Dedektifler","Komedi","t"],["Yapay","Biyografi","y"],["Maserati: The Brothers","Biyografi","n"],["Slayground","Gerilim","n"],["Witch On The Holy Night","Animasyon","y"],["Girl in the Clouds","Animasyon","n"]]]
 ];
 const DIZI=[
  ["2026-12-01",[["Susuz Yaz","Kanal D","t"],["Trinity","Netflix","d"]]],
@@ -644,7 +680,7 @@ const DIZI=[
 ];
 (function(){
   const AY=["OCAK","ŞUBAT","MART","NİSAN","MAYIS","HAZİRAN","TEMMUZ","AĞUSTOS","EYLÜL","EKİM","KASIM","ARALIK"],GN=["PAZAR","PAZARTESİ","SALI","ÇARŞAMBA","PERŞEMBE","CUMA","CUMARTESİ"];
-  const sinif={y:"",t:" yerli",d:" dijital"};
+  const sinif={y:"",t:" yerli",d:" dijital",n:" belirsiz"};
   const ciz=(liste,id)=>{const bugun=new Date();bugun.setHours(0,0,0,0);
     document.getElementById(id).innerHTML=liste.filter(([t])=>new Date(t+"T00:00")>=bugun-6*864e5).map(([t,f])=>{const d=new Date(t+"T00:00");
       return `<div class="hafta"><div class="tarih">${d.getDate()} ${AY[d.getMonth()].slice(0,3)}<small>${GN[d.getDay()]}</small></div><div class="filmler">${f.map(([a,n,k])=>`<div class="film${sinif[k]}"><b>${a}</b>${n?`<span>${n}</span>`:""}</div>`).join("")}</div></div>`}).join("")};
