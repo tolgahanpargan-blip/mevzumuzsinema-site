@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mevzumuz Sinema · Film ve dizilerin bilinmeyen hikâyeleri</title>
-<meta name="description" content="Sinema bizim mevzumuz. Her gün bir merak, bir cevap: film ve dizilerin kamera arkası, gişe sırları ve Yeşilçam hikâyeleri. Instagram, TikTok ve YouTube'da.">
+<meta name="description" content="Sinema bizim mevzumuz. Her gün bir merak, bir cevap: film ve dizilerin kamera arkası, gişe sırları ve Yeşilçam hikâyeleri. Instagram, TikTok, YouTube, X ve Facebook'ta.">
 <meta property="og:title" content="Mevzumuz Sinema">
 <meta property="og:description" content="Her gün 1 merak, 1 cevap. Film ve dizilerin bilinmeyen hikâyeleri, kaynaklı bilgilerle.">
 <meta property="og:image" content="https://mevzumuzsinema.com/img/paylasim.jpg">
@@ -358,6 +358,13 @@ button.vid{width:100%}
 .hero::before{z-index:1}
 .hero .wrap{z-index:2}
 .hero.videolu{--hero:linear-gradient(transparent,transparent)}.sekmeler .wrap{height:auto;min-height:52px}
+/* web: kategoriler logo yazısı kadar parlak */
+@media (min-width:701px){.sekmeler{background:rgba(10,17,30,.96)}.sekmeler button{color:#fff;font-weight:800;font-size:16px;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.6)}.sekmeler button:hover,.sekmeler button[aria-selected="true"]{color:var(--y)}}
+/* telefon maketleri: iPhone Safari'de video köşeden taşmasın/kaymasın */
+.phone{-webkit-appearance:none;appearance:none;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black);will-change:transform}
+.phone video,.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:inherit}
+.phone:nth-child(1){left:0;top:12%}.phone:nth-child(2){left:28%}.phone:nth-child(3){left:56%;top:12%}
+.badge{right:-2%;top:-14px;width:100px;height:100px;font-size:13px}.badge b{font-size:26px}
 </style>
 </head>
 <body>
@@ -388,7 +395,7 @@ button.vid{width:100%}
     <div>
       <span class="kicker">Sinema bizim mevzumuz</span>
       <h1>Perdenin arkasında ne var? <span class="y">Film ve dizilerin bilinmeyen hikâyeleri.</span></h1>
-      <p class="lead">O sahne nasıl çekildi? O oyuncu neden kovuldu? Mısır neden bu kadar pahalı? Her gün bir merak, bir cevap. Her bilginin kaynağını gösteriyoruz. Instagram, TikTok, YouTube ve X'te.</p>
+      <p class="lead">O sahne nasıl çekildi? O oyuncu neden kovuldu? Mısır neden bu kadar pahalı? Her gün bir merak, bir cevap. Her bilginin kaynağını gösteriyoruz. Instagram, TikTok, YouTube, X ve Facebook'ta.</p>
       <div class="cta">
         <a href="#iletisim" class="btn btn-y">Reklam ver · teklif iste</a>
         <a href="#videolar" class="btn btn-o">Videoları gör</a>
@@ -667,7 +674,14 @@ function konuAc(etiketler,baslik){const k=etiketler.split(',');
 /* Açılış arka planı: videolar sırayla, yumuşak geçişle döner (mısır yiyen çiftle başlar). Tema dönemlerinde ve "hareket azalt" ayarında fotoğraf kalır. */
 (function(){
   const h=document.querySelector('.hero'); if(!h||h.classList.contains('temali')||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const LISTE=['cift_misir','seyirci_bizim','tek_seyirci','geri_sayim','projektor_yakin','modern_salon','film_seridi3d','misir_kase','kirmizi_perde'].map(a=>'v/arka_'+a+'.mp4');
+  /* 3 grup x 5 video. Her gün sıradaki grupla başlar, bitince diğer gruplara geçer. */
+  const GRUPLAR=[
+    ['cift_misir','kirmizi_perde','koltuklar','tek_seyirci','modern_salon'],   // salon & seyirci
+    ['geri_sayim','film_seridi3d','projektor_yakin','projektor_perde','misir'], // film makarası & projektör
+    ['kamera','set_monitor','kameraman','perde','duvar']                      // set, çekim, kurgu (dizi/film)
+  ];
+  const g0=Math.floor(Date.now()/864e5)%GRUPLAR.length;
+  const LISTE=[0,1,2].flatMap(k=>GRUPLAR[(g0+k)%GRUPLAR.length]).map(a=>'v/arka_'+a+'.mp4');
   const [a,b]=h.querySelectorAll('.hero-vid'); let i=0;
   a.addEventListener('playing',()=>{h.classList.add('videolu');},{once:true});
   a.src=LISTE[0]; a.play().catch(()=>{}); a.classList.add('on'); b.src=LISTE[1];
