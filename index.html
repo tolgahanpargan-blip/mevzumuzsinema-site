@@ -166,7 +166,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;text-transform:none;letter-spacing:-.01em;font-size:.82em}
 .hero h1 .y{display:block;font-size:.6em;line-height:1.05;margin-top:.12em}
 .kicker{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.96) 0%,rgba(8,13,24,.8) 42%,rgba(8,13,24,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%),var(--hero,url("img/bg_salon.jpg")) var(--hero-pos,center 40%)/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.96) 0%,rgba(8,13,24,.8) 42%,rgba(8,13,24,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%),var(--hero,url("img/hd_salon.jpg")) var(--hero-pos,center 40%)/cover}
 /* dönemsel tema (vizyon haftalarında açılış fotoğrafı ve rozet değişir) */
 .tema-rozet{position:absolute;right:16px;bottom:14px;z-index:2;font:500 11px "JetBrains Mono",monospace;color:rgba(240,240,235,.7);text-align:right}
 .tema-rozet b{display:inline-block;margin-bottom:6px;background:var(--tema,var(--y));color:#0b1220;font:700 12px "JetBrains Mono",monospace;letter-spacing:.12em;padding:6px 10px;border-radius:6px}
@@ -201,11 +201,11 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
 .hafta .tarih{font:400 40px/.9 "Bebas Neue";color:var(--y)}
 .hafta .tarih small{display:block;font:700 11px "JetBrains Mono",monospace;color:var(--gr);letter-spacing:.12em;margin-top:6px}
 .filmler{display:flex;flex-wrap:wrap;gap:10px}
-.film{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:12px;background:#f4ecd8;color:#1b1406;min-width:190px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.film b{font:800 italic 18px/1.2 "Playfair Display",serif}
-.film span{font:700 11px "JetBrains Mono",monospace;letter-spacing:.06em;color:#7a6a48;text-transform:uppercase}
-.film.yerli{background:#fbe3d6}
-.film.dijital{background:#dfe9f5}
+.film{display:flex;flex-direction:column;gap:4px;padding:13px 18px 13px 16px;border-radius:12px;background:rgba(13,22,38,.82);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1);border-left:4px solid #f2c14e;color:#fff;min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.film b{font:700 18px/1.25 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.01em;color:#fff}
+.film span{font:600 11px "JetBrains Mono",monospace;letter-spacing:.08em;color:#c9d0dc;text-transform:uppercase}
+.film.yerli{border-left-color:#e2584c}
+.film.dijital{border-left-color:#5abeb4}
 .lejant{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font:500 12px "JetBrains Mono",monospace;color:var(--gr)}
 .lejant i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media (max-width:600px){.hafta{grid-template-columns:1fr;gap:8px}.film{min-width:0;flex:1 1 100%}}
@@ -367,7 +367,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
 
 <div class="strip"></div>
 
-<section id="videolar" class="fotolu" style="--b:url(img/bg_perde.jpg)">
+<section id="videolar" class="fotolu" style="--b:url(img/hd_tiyatro.jpg)">
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Videolarımız</span>
@@ -387,7 +387,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
   </div>
 </section>
 
-<div class="bant" style="--b:url(img/bg_serit.jpg)"><div><h2>Her gün 1 merak, 1 cevap</h2><p>kaynağıyla, 60 saniyede</p></div></div>
+<div class="bant" style="--b:url(img/hd_projektor.jpg)"><div><h2>Her gün 1 merak, 1 cevap</h2><p>kaynağıyla, 60 saniyede</p></div></div>
 
 <nav class="sekmeler" aria-label="Kategoriler"><div class="wrap" role="tablist">
   <button role="tab" data-p="yazilar" aria-selected="true">📰 Mevzular</button>
@@ -406,7 +406,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
     </div>
     <div class="geri-sayim" id="geri"></div>
     <div class="haftalar" id="haftalar"></div>
-    <div class="lejant"><span><i style="background:#f4ecd8"></i>Yabancı film</span><span><i style="background:#fbe3d6"></i>Yerli film</span><span><i style="background:#dfe9f5"></i>Dijital platform</span></div>
+    <div class="lejant"><span><i style="background:#f2c14e"></i>Yabancı film</span><span><i style="background:#e2584c"></i>Yerli film</span><span><i style="background:#5abeb4"></i>Dijital platform</span></div>
     <p style="margin-top:14px;font-size:13px;color:var(--gr)">Kaynak: Box Office Türkiye vizyon takvimi ve dağıtımcı duyuruları.</p>
   </div>
 </section>
@@ -422,7 +422,7 @@ h1 .y,h2 .y,.sec-t .y{font-family:"Playfair Display",Georgia,serif;font-style:it
   </div>
 </section>
 
-<section class="pane fotolu" id="yazilar" style="--b:url(img/t_kamera2.jpg)">
+<section class="pane fotolu" id="yazilar" style="--b:url(img/hd_kamera.jpg)">
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Bu haftanın mevzusu</span>
@@ -471,23 +471,23 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
   </div>
 </section>
 
-<section id="konular" class="fotolu" style="--b:url(img/bg_koltuk.jpg)">
+<section id="konular" class="fotolu" style="--b:url(img/hd_misir.jpg)">
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Neyi anlatıyoruz?</span>
       <h2>Perdenin <span class="y">arkasında</span> kalanları.</h2>
     </div>
     <div class="topics rv">
-      <div class="topic" style="--bgimg:url(img/t_set.jpg)"><div class="ic">🎬</div><h3>Kamera arkası</h3><p>O sahne nasıl çekildi, sette neler yaşandı, hangi oyuncu son anda değişti?</p></div>
+      <div class="topic" style="--bgimg:url(img/hd_set.jpg)"><div class="ic">🎬</div><h3>Kamera arkası</h3><p>O sahne nasıl çekildi, sette neler yaşandı, hangi oyuncu son anda değişti?</p></div>
       <div class="topic" style="--bgimg:url(img/t_gise.jpg)"><div class="ic">💰</div><h3>Gişe ve para</h3><p>Bir film ne kazanmalı ki zarar etmesin? Dizi bölümü neden 40 milyon TL?</p></div>
       <div class="topic" style="--bgimg:url(img/t_dizi.jpg)"><div class="ic">📺</div><h3>Dizi dünyası</h3><p>Türk dizileri neden bu kadar uzun? Sezon finalleri neden hep merakta bırakır?</p></div>
-      <div class="topic" style="--bgimg:url(img/t_yesilcam.jpg)"><div class="ic">🇹🇷</div><h3>Yeşilçam</h3><p>Türk sinemasının adı, efsaneleri ve unutulmuş hikâyeleri.</p></div>
+      <div class="topic" style="--bgimg:url(img/hd_sinemamuzesi.jpg)"><div class="ic">🇹🇷</div><h3>Yeşilçam</h3><p>Türk sinemasının adı, efsaneleri ve unutulmuş hikâyeleri.</p></div>
       <div class="topic" style="--bgimg:url(img/t_mekan.jpg)"><div class="ic">📍</div><h3>Çekim yerleri</h3><p>Pamukkale'den İstanbul'a: Hollywood Türkiye'de neler çekti, setler nerede kuruldu?</p></div>
     </div>
   </div>
 </section>
 
-<div class="bant" style="--b:url(img/t_kamera2.jpg)"><div><h2>Markanız hikâyenin içinde</h2><p>reklam arası değil, perde arkası</p></div></div>
+<div class="bant" style="--b:url(img/hd_kamera.jpg)"><div><h2>Markanız hikâyenin içinde</h2><p>reklam arası değil, perde arkası</p></div></div>
 
 <section style="padding:70px 0">
 
@@ -501,7 +501,7 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
   </div>
 </section>
 
-<section class="why fotolu" id="is-birligi" style="--b:url(img/bg_salon.jpg)">
+<section class="why fotolu" id="is-birligi" style="--b:url(img/hd_makara.jpg)">
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Neden Mevzumuz Sinema'da reklam?</span>
@@ -546,7 +546,7 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
   </div>
 </section>
 
-<div class="bant" style="--b:url(img/t_set.jpg)"><div><h2>Fikirden yayına</h2><p>metin, seslendirme, kurgu: hepsi bizde</p></div></div>
+<div class="bant" style="--b:url(img/hd_yesilperde.jpg)"><div><h2>Fikirden yayına</h2><p>metin, seslendirme, kurgu: hepsi bizde</p></div></div>
 
 <section class="fotolu" style="--b:url(img/t_klaket.jpg)">
   <div class="wrap">
@@ -580,7 +580,7 @@ d.querySelector('.liste').innerHTML=l.slice(1,5).map(y=>`<a href="/yazi/${y.slug
 <footer>
   <div class="wrap">
     <a href="#" class="brand"><img src="img/ikon.png" alt="">MEVZUMUZ <span>SİNEMA</span></a>
-    <span>© 2026 Mevzumuz Sinema · Videolardaki ve sitedeki görüntüler telifsiz stok görüntülerdir (Pixabay: Pexels, onkelglocke, wernerredlich, StockSnap, stokpic, mermyhh, Republica ve diğerleri).</span>
+    <span>© 2026 Mevzumuz Sinema · Videolardaki ve sitedeki görüntüler açık lisanslı görüntülerdir. Pixabay; Wikimedia Commons: City of Zagreb (CC BY 4.0), Saul Vielmetti, CeeGee (CC BY-SA 4.0), Peprovira, HeatherLion, BastienM, Manfred Werner (CC BY-SA 3.0), alev adil, Joe Haupt (CC BY-SA 2.0) ve diğerleri.</span>
   </div>
 </footer>
 
