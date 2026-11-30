@@ -752,7 +752,8 @@ fetch('/yayin.json').then(r=>r.json()).then(l=>{const simdi=new Date(),AYK=["Oca
     document.querySelectorAll('#videolar [data-bitis]').forEach(e=>{if(Date.parse(e.dataset.bitis)<=n)e.remove()});
     const tel=[...document.querySelectorAll('.phones [data-zaman]')].filter(e=>Date.parse(e.dataset.zaman)<=n).sort((a,b)=>Date.parse(b.dataset.zaman)-Date.parse(a.dataset.zaman));
     const goster=tel.slice(0,3);document.querySelectorAll('.phones [data-zaman]').forEach(e=>{e.hidden=!goster.includes(e)});
-    if(goster.length===3){const p=goster[0].parentNode;[goster[1],goster[0],goster[2]].forEach(e=>p.appendChild(e))}
+    /* telefonların yeri sıraya (nth-child) bağlı: görünen 3'ü en başa al, en yeni ortada; gizliler sona */
+    if(goster.length){const p=goster[0].parentNode;const sira=goster.length===3?[goster[1],goster[0],goster[2]]:goster;[...sira].reverse().forEach(e=>p.prepend(e))}
     const s=document.getElementById('sayi');if(s){s.dataset.taban=s.dataset.taban||s.textContent;s.textContent=(+s.dataset.taban||0)+document.querySelectorAll('#videolar .vid[data-gizliydi]:not([hidden])').length}};
   document.querySelectorAll('#videolar [data-zaman][hidden]').forEach(e=>e.dataset.gizliydi=1);
   ac();setInterval(ac,30000);
