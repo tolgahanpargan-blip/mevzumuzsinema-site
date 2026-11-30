@@ -350,6 +350,7 @@ button.vid{width:100%}
 .vid:hover .oynat{transform:translate(-50%,-50%) scale(1.1)}
 .izle{position:fixed;inset:0;z-index:200;background:rgba(4,7,13,.92);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
 .izle[hidden]{display:none}
+.vid[hidden],.phone[hidden]{display:none!important}
 .izle .kutu{position:relative;width:min(420px,100%);max-height:92vh;display:flex;flex-direction:column;gap:10px}
 .izle video{width:100%;max-height:82vh;aspect-ratio:9/16;background:#000;border-radius:18px;object-fit:contain}
 .izle .bas{font:700 16px "Bricolage Grotesque",sans-serif;color:#fff}
@@ -421,9 +422,14 @@ button.vid{width:100%}
     </div>
     <div class="phones" aria-hidden="true">
 <!--TELEFONLAR-->
-      <button class="phone" type="button" data-v="v/gun05.mp4" data-t="Bir film ne kazanmalı ki zarar etmesin?"><video src="v/onizleme_gun05.mp4" poster="img/gun05.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
-      <button class="phone" type="button" data-v="v/gun06.mp4" data-t="Diziler neden hep merakta bırakarak biter?"><video src="v/onizleme_gun06.mp4" poster="img/gun06.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
-      <button class="phone" type="button" data-v="v/gun04.mp4" data-t="Hollywood, Pamukkale&#x27;de ne arıyordu?"><video src="v/onizleme_gun04.mp4" poster="img/gun04.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
+      <button class="phone" type="button" data-zaman="2026-12-02T17:00:00+03:00" hidden data-v="v/gun10.mp4" data-t="Türkiye&#x27;de en çok izlenen yerli film hangisi?"><video src="v/onizleme_gun10.mp4" poster="img/gun10.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
+      <button class="phone" type="button" data-zaman="2026-12-02T15:30:00+03:00" hidden data-v="v/gun43.mp4" data-t="Neden &quot;Türk sineması&quot; diyoruz?"><video src="v/onizleme_gun43.mp4" poster="img/gun43.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
+      <button class="phone" type="button" data-zaman="2026-12-02T12:00:00+03:00" hidden data-v="v/gun09.mp4" data-t="Filmler neden saniyede 24 kare?"><video src="v/onizleme_gun09.mp4" poster="img/gun09.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
+      <button class="phone" type="button" data-zaman="2026-12-01T17:00:00+03:00" hidden data-v="v/gun08.mp4" data-t="Türk sinemasının ilk filmi neden kayıp?"><video src="v/onizleme_gun08.mp4" poster="img/gun08.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
+      <button class="phone" type="button" data-zaman="2026-12-01T12:00:00+03:00" hidden data-v="v/gun07.mp4" data-t="Türk dizileri kaç ülkede izleniyor?"><video src="v/onizleme_gun07.mp4" poster="img/gun07.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
+      <button class="phone" type="button" data-zaman="2026-11-30T17:00:00+03:00" data-v="v/gun06.mp4" data-t="Diziler neden hep merakta bırakarak biter?"><video src="v/onizleme_gun06.mp4" poster="img/gun06.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
+      <button class="phone" type="button" data-zaman="2026-11-30T12:00:00+03:00" data-v="v/gun05.mp4" data-t="Bir film ne kazanmalı ki zarar etmesin?"><video src="v/onizleme_gun05.mp4" poster="img/gun05.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
+      <button class="phone" type="button" data-zaman="2026-11-29T17:00:00+03:00" data-v="v/gun04.mp4" data-t="Hollywood, Pamukkale&#x27;de ne arıyordu?"><video src="v/onizleme_gun04.mp4" poster="img/gun04.jpg" autoplay muted loop playsinline preload="metadata"></video></button>
 <!--/TELEFONLAR-->
       <div class="badge"><span>Her gün<b>yeni</b>video</span></div>
     </div>
@@ -432,7 +438,7 @@ button.vid{width:100%}
     <div class="stats rv">
       <div class="stat"><b>60 sn</b><span>bir merak, bir cevap</span></div>
       <div class="stat"><b>Her gün</b><span>yeni video</span></div>
-      <div class="stat"><b><!--SAYI-->6<!--/SAYI--></b><span>video yayında</span></div>
+      <div class="stat"><b id="sayi"><!--SAYI-->6<!--/SAYI--></b><span>video yayında</span></div>
       <div class="stat"><b>%100</b><span>kaynaklı bilgi</span></div>
     </div>
   </div>
@@ -479,12 +485,23 @@ function konuAc(etiketler,baslik){const k=etiketler.split(',');
     </div>
     <div class="vids rv">
 <!--VIDEOLAR-->
-      <button class="vid" type="button" data-v="v/gun06.mp4" data-t="Diziler neden hep merakta bırakarak biter?"><img src="img/gun06.jpg" alt="Diziler neden hep merakta bırakarak biter?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Diziler neden hep merakta bırakarak biter?</span></button>
-      <button class="vid" type="button" data-v="v/gun05.mp4" data-t="Bir film ne kazanmalı ki zarar etmesin?"><img src="img/gun05.jpg" alt="Bir film ne kazanmalı ki zarar etmesin?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Bir film ne kazanmalı ki zarar etmesin?</span></button>
-      <button class="vid" type="button" data-v="v/gun04.mp4" data-t="Hollywood, Pamukkale&#x27;de ne arıyordu?"><img src="img/gun04.jpg" alt="Hollywood, Pamukkale&#x27;de ne arıyordu?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Hollywood, Pamukkale&#x27;de ne arıyordu?</span></button>
-      <button class="vid" type="button" data-v="v/gun03.mp4" data-t="Sinemada mısır neden bu kadar pahalı?"><img src="img/gun03.jpg" alt="Sinemada mısır neden bu kadar pahalı?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Sinemada mısır neden bu kadar pahalı?</span></button>
-      <button class="vid" type="button" data-v="v/gun02.mp4" data-t="Yeşilçam adını nereden aldı?"><img src="img/gun02.jpg" alt="Yeşilçam adını nereden aldı?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Yeşilçam adını nereden aldı?</span></button>
-      <button class="vid" type="button" data-v="v/gun01.mp4" data-t="Türk dizileri neden bu kadar uzun?"><img src="img/gun01.jpg" alt="Türk dizileri neden bu kadar uzun?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Türk dizileri neden bu kadar uzun?</span></button>
+      <button class="vid" type="button" data-zaman="2026-12-02T17:00:00+03:00" hidden data-v="v/gun10.mp4" data-t="Türkiye&#x27;de en çok izlenen yerli film hangisi?"><img src="img/gun10.jpg" alt="Türkiye&#x27;de en çok izlenen yerli film hangisi?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Türkiye&#x27;de en çok izlenen yerli film hangisi?</span></button>
+      <button class="vid" type="button" data-zaman="2026-12-02T15:30:00+03:00" hidden data-v="v/gun43.mp4" data-t="Neden &quot;Türk sineması&quot; diyoruz?"><img src="img/gun43.jpg" alt="Neden &quot;Türk sineması&quot; diyoruz?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Neden &quot;Türk sineması&quot; diyoruz?</span></button>
+      <button class="vid" type="button" data-zaman="2026-12-02T12:00:00+03:00" hidden data-v="v/gun09.mp4" data-t="Filmler neden saniyede 24 kare?"><img src="img/gun09.jpg" alt="Filmler neden saniyede 24 kare?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Filmler neden saniyede 24 kare?</span></button>
+      <button class="vid" type="button" data-zaman="2026-12-01T17:00:00+03:00" hidden data-v="v/gun08.mp4" data-t="Türk sinemasının ilk filmi neden kayıp?"><img src="img/gun08.jpg" alt="Türk sinemasının ilk filmi neden kayıp?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Türk sinemasının ilk filmi neden kayıp?</span></button>
+      <button class="vid" type="button" data-zaman="2026-12-01T12:00:00+03:00" hidden data-v="v/gun07.mp4" data-t="Türk dizileri kaç ülkede izleniyor?"><img src="img/gun07.jpg" alt="Türk dizileri kaç ülkede izleniyor?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Türk dizileri kaç ülkede izleniyor?</span></button>
+      <button class="vid" type="button" data-zaman="2026-11-30T17:00:00+03:00" data-v="v/gun06.mp4" data-t="Diziler neden hep merakta bırakarak biter?"><img src="img/gun06.jpg" alt="Diziler neden hep merakta bırakarak biter?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Diziler neden hep merakta bırakarak biter?</span></button>
+      <button class="vid" type="button" data-zaman="2026-11-30T12:00:00+03:00" data-v="v/gun05.mp4" data-t="Bir film ne kazanmalı ki zarar etmesin?"><img src="img/gun05.jpg" alt="Bir film ne kazanmalı ki zarar etmesin?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Bir film ne kazanmalı ki zarar etmesin?</span></button>
+      <button class="vid" type="button" data-zaman="2026-11-29T17:00:00+03:00" data-v="v/gun04.mp4" data-t="Hollywood, Pamukkale&#x27;de ne arıyordu?"><img src="img/gun04.jpg" alt="Hollywood, Pamukkale&#x27;de ne arıyordu?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Hollywood, Pamukkale&#x27;de ne arıyordu?</span></button>
+      <button class="vid" type="button" data-zaman="2026-11-29T12:00:00+03:00" data-v="v/gun03.mp4" data-t="Sinemada mısır neden bu kadar pahalı?"><img src="img/gun03.jpg" alt="Sinemada mısır neden bu kadar pahalı?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Sinemada mısır neden bu kadar pahalı?</span></button>
+      <button class="vid" type="button" data-zaman="2026-11-28T17:00:00+03:00" data-v="v/gun02.mp4" data-t="Yeşilçam adını nereden aldı?"><img src="img/gun02.jpg" alt="Yeşilçam adını nereden aldı?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Yeşilçam adını nereden aldı?</span></button>
+      <button class="vid" type="button" data-zaman="2026-11-28T12:00:00+03:00" data-v="v/gun01.mp4" data-t="Türk dizileri neden bu kadar uzun?"><img src="img/gun01.jpg" alt="Türk dizileri neden bu kadar uzun?" loading="lazy"><span class="oynat" aria-hidden="true">▶</span><span class="t">Türk dizileri neden bu kadar uzun?</span></button>
+      <div class="vid yakinda" data-bitis="2026-12-01T12:00:00+03:00"><span class="soon">Yakında · 01.12</span><img src="img/gun07.jpg" alt="Türk dizileri kaç ülkede izleniyor?" loading="lazy"><span class="t">Türk dizileri kaç ülkede izleniyor?</span></div>
+      <div class="vid yakinda" data-bitis="2026-12-01T17:00:00+03:00"><span class="soon">Yakında · 01.12</span><img src="img/gun08.jpg" alt="Türk sinemasının ilk filmi neden kayıp?" loading="lazy"><span class="t">Türk sinemasının ilk filmi neden kayıp?</span></div>
+      <div class="vid yakinda" data-bitis="2026-12-02T12:00:00+03:00"><span class="soon">Yakında · 02.12</span><img src="img/gun09.jpg" alt="Filmler neden saniyede 24 kare?" loading="lazy"><span class="t">Filmler neden saniyede 24 kare?</span></div>
+      <div class="vid yakinda" data-bitis="2026-12-02T15:30:00+03:00"><span class="soon">Yakında · 02.12</span><img src="img/gun43.jpg" alt="Neden &quot;Türk sineması&quot; diyoruz?" loading="lazy"><span class="t">Neden &quot;Türk sineması&quot; diyoruz?</span></div>
+      <div class="vid yakinda" data-bitis="2026-12-02T17:00:00+03:00"><span class="soon">Yakında · 02.12</span><img src="img/gun10.jpg" alt="Türkiye&#x27;de en çok izlenen yerli film hangisi?" loading="lazy"><span class="t">Türkiye&#x27;de en çok izlenen yerli film hangisi?</span></div>
+      <div class="vid yakinda" data-bitis="2026-12-03T12:00:00+03:00"><span class="soon">Yakında · 03.12</span><img src="img/gun11.jpg" alt="Türk dizileri Latin Amerika&#x27;yı nasıl fethetti?" loading="lazy"><span class="t">Türk dizileri Latin Amerika&#x27;yı nasıl fethetti?</span></div>
 <!--/VIDEOLAR-->
     </div>
   </div>
@@ -727,7 +744,19 @@ fetch('/yayin.json').then(r=>r.json()).then(l=>{const simdi=new Date(),AYK=["Oca
     return yakin?`<div class="k yeni">${ic}</div>`:`<a href="${href}" target="_blank" rel="noopener">${ic}</a>`};
   const yk=l.filter(v=>new Date(v.zaman)>simdi).slice(0,12), yd=l.filter(v=>new Date(v.zaman)<=simdi).reverse();
   document.getElementById('yakinda').innerHTML=yk.map(v=>kart(v,true)).join('')||'<p style="color:var(--gr)">Yeni videolar hazırlanıyor.</p>';
-  document.getElementById('yayinda').innerHTML=yd.map(v=>kart(v,false)).join('');}).catch(()=>{});/* Kategori sekmeleri: tek seferde bir bölüm göster */
+  document.getElementById('yayinda').innerHTML=yd.map(v=>kart(v,false)).join('');}).catch(()=>{});/* Videolar platformda yayınlandığı dakika sitede de görünsün: önceden yüklenen gizli kartlar (data-zaman) saati gelince açılır */
+(function(){
+  const ac=()=>{const n=Date.now();
+    document.querySelectorAll('#videolar [data-zaman][hidden]').forEach(e=>{if(Date.parse(e.dataset.zaman)<=n)e.hidden=false});
+    document.querySelectorAll('#videolar [data-bitis]').forEach(e=>{if(Date.parse(e.dataset.bitis)<=n)e.remove()});
+    const tel=[...document.querySelectorAll('.phones [data-zaman]')].filter(e=>Date.parse(e.dataset.zaman)<=n).sort((a,b)=>Date.parse(b.dataset.zaman)-Date.parse(a.dataset.zaman));
+    const goster=tel.slice(0,3);document.querySelectorAll('.phones [data-zaman]').forEach(e=>{e.hidden=!goster.includes(e)});
+    if(goster.length===3){const p=goster[0].parentNode;[goster[1],goster[0],goster[2]].forEach(e=>p.appendChild(e))}
+    const s=document.getElementById('sayi');if(s){s.dataset.taban=s.dataset.taban||s.textContent;s.textContent=(+s.dataset.taban||0)+document.querySelectorAll('#videolar .vid[data-gizliydi]:not([hidden])').length}};
+  document.querySelectorAll('#videolar [data-zaman][hidden]').forEach(e=>e.dataset.gizliydi=1);
+  ac();setInterval(ac,30000);
+})();
+/* Kategori sekmeleri: tek seferde bir bölüm göster */
 (function(){
   const btns=[...document.querySelectorAll('.sekmeler button')], ids=btns.map(b=>b.dataset.p);
   const isaretle=id=>btns.forEach(b=>{const on=b.dataset.p===id;b.setAttribute('aria-selected',String(on));if(on){const w=b.parentElement;w.scrollTo({left:b.offsetLeft-(w.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}});
