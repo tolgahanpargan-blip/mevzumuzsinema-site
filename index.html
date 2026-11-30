@@ -337,8 +337,9 @@ h1 .y,h2 .y,.sec-t .y{font-family:inherit;font-style:normal;color:var(--y);text-
 .sekmeler button:hover{color:var(--y)}
 .sekmeler button[aria-selected="true"]{color:var(--y)}
 @media (max-width:700px){
-  .sekmeler .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible;padding:10px 12px 12px}
-  .sekmeler button{padding:10px 4px;font-size:14px;text-align:center;background:#16223a;border:1px solid #2c3b5a;border-radius:999px;color:#fff}
+  .sekmeler .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;justify-content:flex-start;scroll-snap-type:x proximity;scrollbar-width:none;min-height:0!important}
+  .sekmeler::after{content:"";position:absolute;right:0;top:0;bottom:0;width:34px;background:linear-gradient(90deg,transparent,rgba(13,22,38,.98));pointer-events:none}
+  .sekmeler button{flex:none;scroll-snap-align:start;padding:7px 13px;font-size:12.5px;text-align:center;background:#16223a;border:1px solid #2c3b5a;border-radius:999px;color:#fff}
   .sekmeler button::after{display:none}
   .sekmeler button[aria-selected="true"]{background:var(--y);border-color:var(--y);color:#1a1405}
 }/* sitede video oynatıcı */
