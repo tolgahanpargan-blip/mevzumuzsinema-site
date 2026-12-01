@@ -690,17 +690,17 @@ function konuAc(etiketler,baslik){const k=etiketler.split(',');
 <a class="fab" href="https://ig.me/m/mevzumuzsinema" target="_blank" rel="noopener" aria-label="Instagram'dan mesaj gönder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>Bize yaz</span></a>
 
 <script>
-/* Açılış arka planı: videolar sırayla, yumuşak geçişle döner (mısır yiyen çiftle başlar). Tema dönemlerinde ve "hareket azalt" ayarında fotoğraf kalır. */
+/* Açılış arka planı: sinematik film sahneleri sırayla, yumuşak geçişle döner (kaynaklar: v/arka_kaynaklar.json). Tema dönemlerinde ve "hareket azalt" ayarında fotoğraf kalır. */
 (function(){
   const h=document.querySelector('.hero'); if(!h||h.classList.contains('temali')||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   /* 3 grup x 5 video. Her gün sıradaki grupla başlar, bitince diğer gruplara geçer. */
   const GRUPLAR=[
-    ['cift_misir','kirmizi_perde','koltuklar','tek_seyirci','modern_salon'],   // salon & seyirci
-    ['geri_sayim','film_seridi3d','projektor_yakin','projektor_perde','misir'], // film makarası & projektör
-    ['kamera','set_monitor','kameraman','perde','duvar']                      // set, çekim, kurgu (dizi/film)
+    ['dune_ordu','lawrence_col','interstellar_misir','bladerunner_col','dune_kalabalik'],       // büyük prodüksiyonlar
+    ['metropolis_sehir','lumiere_tren','nosferatu_gemi','sunrise_lunapark','metropolis_makine'], // klasik sinema
+    ['anadolu_bozkir','ahlat_kar','kurulus_osman','kurak_gunler','ahlat_koy']                  // Türk sineması & dizileri
   ];
   const g0=Math.floor(Date.now()/864e5)%GRUPLAR.length;
-  const LISTE=[0,1,2].flatMap(k=>GRUPLAR[(g0+k)%GRUPLAR.length]).map(a=>'v/arka_'+a+'.mp4');
+  const LISTE=[0,1,2].flatMap(k=>GRUPLAR[(g0+k)%GRUPLAR.length]).map(a=>'v/arka_film_'+a+'.mp4');
   const [a,b]=h.querySelectorAll('.hero-vid'); let i=0;
   a.addEventListener('playing',()=>{h.classList.add('videolu');},{once:true});
   a.src=LISTE[0]; a.play().catch(()=>{}); a.classList.add('on'); b.src=LISTE[1];
