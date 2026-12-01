@@ -1,0 +1,29 @@
+{
+  "aciklama": "Açılış arka planı film klipleri (1.12.2026). Her klip 6.5–7 sn, sessiz, 1280px, H.264 CRF 28, hafif sinematik grade (kontrast +8%, doygunluk -10%, vinyet). Telif riski kullanıcı tarafından üstlenildi (30.11).",
+  "gruplar": {
+    "Büyük prodüksiyonlar": ["dune_ordu", "lawrence_col", "interstellar_misir", "bladerunner_col", "dune_kalabalik"],
+    "Klasik sinema": ["metropolis_sehir", "lumiere_tren", "nosferatu_gemi", "sunrise_lunapark", "metropolis_makine"],
+    "Türk sineması & dizileri": ["anadolu_bozkir", "ahlat_kar", "kurulus_osman", "kurak_gunler", "ahlat_koy"]
+  },
+  "klipler": [
+    {"dosya": "arka_film_metropolis_sehir.mp4", "eser": "Metropolis (Fritz Lang, 1927)", "lisans": "Kamu malı", "kaynak": "https://archive.org/details/metropolis_202511", "aralik": "18:29–18:36"},
+    {"dosya": "arka_film_metropolis_makine.mp4", "eser": "Metropolis (Fritz Lang, 1927)", "lisans": "Kamu malı", "kaynak": "https://archive.org/details/metropolis_202511", "aralik": "16:20–16:27"},
+    {"dosya": "arka_film_nosferatu_gemi.mp4", "eser": "Nosferatu (F. W. Murnau, 1922)", "lisans": "Kamu malı", "kaynak": "https://archive.org/details/Nosferatu1922HD", "aralik": "64:25–64:32"},
+    {"dosya": "arka_film_sunrise_lunapark.mp4", "eser": "Sunrise: A Song of Two Humans (F. W. Murnau, 1927)", "lisans": "Kamu malı", "kaynak": "https://archive.org/details/sunrise_1927", "aralik": "71:36–71:43"},
+    {"dosya": "arka_film_lumiere_tren.mp4", "eser": "L'arrivée d'un train en gare de La Ciotat (Lumière, 1896)", "lisans": "Kamu malı", "kaynak": "https://archive.org/details/ciotatstation-4k", "aralik": "0:03–0:10"},
+    {"dosya": "arka_film_dune_ordu.mp4", "eser": "Dune: Part Two – Official Trailer 3", "lisans": "Resmî fragman (Warner Bros.)", "kaynak": "https://www.youtube.com/watch?v=U2Qp5pL3ovA", "aralik": "1:23.5–1:30.5"},
+    {"dosya": "arka_film_dune_kalabalik.mp4", "eser": "Dune: Part Two – Official Trailer 3", "lisans": "Resmî fragman (Warner Bros.)", "kaynak": "https://www.youtube.com/watch?v=U2Qp5pL3ovA", "aralik": "2:10–2:17"},
+    {"dosya": "arka_film_interstellar_misir.mp4", "eser": "Interstellar – Official Trailer", "lisans": "Resmî fragman (Warner Bros. UK & Ireland)", "kaynak": "https://www.youtube.com/watch?v=zSWdZVtXT7E", "aralik": "0:02.5–0:09.5"},
+    {"dosya": "arka_film_lawrence_col.mp4", "eser": "Lawrence of Arabia (1962) – Original Trailer", "lisans": "Resmî fragman (Sony Pictures Entertainment)", "kaynak": "https://www.youtube.com/watch?v=i0IzV1q9g9Q", "aralik": "0:21.5–0:28.5"},
+    {"dosya": "arka_film_bladerunner_col.mp4", "eser": "Blade Runner 2049 – Official Trailer", "lisans": "Resmî fragman (Warner Bros.)", "kaynak": "https://www.youtube.com/watch?v=gCcx85zbxz4", "aralik": "0:57.3–1:04.3"},
+    {"dosya": "arka_film_anadolu_bozkir.mp4", "eser": "Once Upon a Time in Anatolia / Bir Zamanlar Anadolu'da – Official Trailer", "lisans": "Resmî fragman (Nuri Bilge Ceylan kanalı)", "kaynak": "https://www.youtube.com/watch?v=eysCkRuHZDw", "aralik": "0:07–0:14.5"},
+    {"dosya": "arka_film_ahlat_kar.mp4", "eser": "Ahlat Ağacı – Fragman 2", "lisans": "Resmî fragman (NuLook Production)", "kaynak": "https://www.youtube.com/watch?v=ByhxFzlkoLE", "aralik": "0:03–0:09.5"},
+    {"dosya": "arka_film_ahlat_koy.mp4", "eser": "Ahlat Ağacı – Fragman 2", "lisans": "Resmî fragman (NuLook Production)", "kaynak": "https://www.youtube.com/watch?v=ByhxFzlkoLE", "aralik": "0:50.5–0:57.5"},
+    {"dosya": "arka_film_kurulus_osman.mp4", "eser": "Kuruluş Osman – İlk Tanıtım", "lisans": "Resmî tanıtım (atv); kanal logosu kırpılarak çıkarıldı", "kaynak": "https://www.youtube.com/watch?v=CE-0hK8AI5g", "aralik": "0:05.2–0:12.2"},
+    {"dosya": "arka_film_kurak_gunler.mp4", "eser": "Kurak Günler – Fragman", "lisans": "Resmî fragman (Ay Yapım)", "kaynak": "https://www.youtube.com/watch?v=-JKXZKQOKD4", "aralik": "0:15–0:21.5"}
+  ],
+  "elenenler": [
+    {"eser": "Kış Uykusu – TRT 2 fragmanı", "neden": "TRT 2 logosu ve altyazı tüm sahnelerde"},
+    {"eser": "The General (1926)", "neden": "Kaynak 640x360, düşük çözünürlük"}
+  ]
+}
